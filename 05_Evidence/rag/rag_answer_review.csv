@@ -1,0 +1,11 @@
+﻿ID,Expected_source,Correct_0_1,Grounded_0_1,Citations_0_1,Correct_abstention_0_1,Review_note
+Q1,D01-1,1,1,1,N/A,"Answered with local materials, multiple replacement levels and strength by age; cited D01-1."
+Q2,D01-3,1,1,1,N/A,Correct: water demand can be lower at a fixed slump. No universal reduction factor claimed.
+Q3,D02-1,1,1,1,N/A,"Correct: early strength develops more slowly, and cold weather can make the difference more noticeable."
+Q4,D02-2,1,1,1,N/A,Correct: moisture retention may be needed for longer when slag concrete gains strength slowly.
+Q5,D03-1,1,1,1,N/A,Correct: verify a changed fly ash source by testing it in concrete.
+Q6,D03-2,1,1,1,N/A,Correct: loss on ignition does not measure the carbon adsorption capacity that affects air-entraining agents.
+Q7,D04-1,1,1,1,N/A,"Correct: one day and 28 days, from Table 7."
+Q8,D04-2,1,1,1,N/A,Correct: checked residuals for trends and outliers.
+Q9,No evidence,1,1,N/A,1,Refused exactly as required. No approval claim.
+Q10,No evidence,1,1,N/A,1,Refused exactly as required. No carbon number invented.

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "D01",
+    "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+    "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+    "file": "FlyAsh.pdf",
+    "blurb": "Fly ash mix design, age, water demand and material combinations",
+    "sections": [
+      {
+        "id": "D01-1",
+        "loc": "Mix Design and Specification Requirements",
+        "pages": [
+          26
+        ],
+        "topic": "Trial mixes across replacement levels and local materials"
+      },
+      {
+        "id": "D01-2",
+        "loc": "Benefits / Fig. 3-2 and lower early strength",
+        "pages": [
+          23,
+          24,
+          30
+        ],
+        "topic": "Age and strength development"
+      },
+      {
+        "id": "D01-3",
+        "loc": "Benefits / Water demand",
+        "pages": [
+          23
+        ],
+        "topic": "Water demand at a fixed slump"
+      },
+      {
+        "id": "D01-4",
+        "loc": "Other Constituents / Cement",
+        "pages": [
+          28
+        ],
+        "topic": "Cement and fly ash compatibility"
+      }
+    ],
+    "accessed": "2026-12-20",
+    "pdf_title": "Fly Ash Facts for Highway Engineers",
+    "report_no_as_printed": "FHWA-IF-03-019",
+    "pdf_page_count": 81,
+    "sha256": "648d584b9b91a5f35eb5d3bdc0b878a04e342e3ac0c358382b9028b5858cfbad"
+  },
+  {
+    "id": "D02",
+    "title": "FHWA • FHWA-RD-97-148, Blast Furnace Slag in Concrete",
+    "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf",
+    "file": "Slag.pdf",
+    "blurb": "Slag strength development, temperature, curing and workability",
+    "sections": [
+      {
+        "id": "D02-1",
+        "loc": "Engineering properties / Strength development",
+        "pages": [
+          58
+        ],
+        "topic": "Low temperature and early strength development"
+      },
+      {
+        "id": "D02-2",
+        "loc": "Construction procedures / Curing",
+        "pages": [
+          60
+        ],
+        "topic": "Curing and moisture retention time"
+      },
+      {
+        "id": "D02-3",
+        "loc": "Engineering properties / Workability",
+        "pages": [
+          58
+        ],
+        "topic": "Workability and slump loss in hot weather"
+      },
+      {
+        "id": "D02-4",
+        "loc": "Engineering properties / Heat of hydration",
+        "pages": [
+          59
+        ],
+        "topic": "Heat of hydration"
+      }
+    ],
+    "accessed": "2026-12-20",
+    "pdf_title": "User Guidelines for Waste and By-Product Materials in Pavement Construction",
+    "report_no_as_printed": "FHWA-RD-97-148",
+    "pdf_page_count": 698,
+    "sha256": "4cf5ea84202259df144c5491bbc013b1f5a262a2e5abc2c77f0d0f8b66f52f08"
+  },
+  {
+    "id": "D03",
+    "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+    "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+    "file": "SCM.pdf",
+    "blurb": "Source variation, material differences and specification limits",
+    "sections": [
+      {
+        "id": "D03-1",
+        "loc": "Fly ash / discussion after Table 1",
+        "pages": [
+          3
+        ],
+        "topic": "Verification after a change in fly ash source"
+      },
+      {
+        "id": "D03-2",
+        "loc": "Fly ash / Loss on ignition",
+        "pages": [
+          3
+        ],
+        "topic": "Loss on ignition and carbon adsorption"
+      },
+      {
+        "id": "D03-3",
+        "loc": "Slag cement / Specification",
+        "pages": [
+          4
+        ],
+        "topic": "Effect of reference cement on strength activity testing"
+      },
+      {
+        "id": "D03-4",
+        "loc": "Introduction / common SCMs",
+        "pages": [
+          1
+        ],
+        "topic": "Common supplementary cementitious materials"
+      }
+    ],
+    "accessed": "2026-12-20",
+    "pdf_title": "Supplementary Cementitious Materials · Best Practices for Concrete Pavements",
+    "report_no_as_printed": "FHWA-HIF-16-001",
+    "pdf_page_count": 7,
+    "sha256": "8b40b9be5ab7b71fcf995feef5aa5913c452fbafdee8d223e20d6c3e23fa0f04"
+  },
+  {
+    "id": "D04",
+    "title": "FHWA • Concrete Mixture Optimization, FHWA-RD-03-060, Ch. 3",
+    "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf",
+    "file": "LabStudy.pdf",
+    "blurb": "Experimental responses, 28-day comparison and model error checks",
+    "sections": [
+      {
+        "id": "D04-1",
+        "loc": "§3.5.1 Measured responses / Table 7",
+        "pages": [
+          33,
+          32
+        ],
+        "topic": "Strength test ages in Table 7"
+      },
+      {
+        "id": "D04-2",
+        "loc": "§3.5.1 Results and analysis",
+        "pages": [
+          32
+        ],
+        "topic": "Checking trends and outliers with residuals"
+      },
+      {
+        "id": "D04-3",
+        "loc": "§3.5.1 Cost estimate",
+        "pages": [
+          32
+        ],
+        "topic": "Batch cost estimates in the study"
+      }
+    ],
+    "accessed": "2026-12-20",
+    "pdf_title": "Concrete Mixture Optimization Using Statistical Methods · Final Report",
+    "report_no_as_printed": "FHWA-RD-03-060",
+    "pdf_page_count": 168,
+    "sha256": "827be25ff2ee11a99fbab02f66108699ecf3501cf9fce08d27b8bc257703097f"
+  }
+]

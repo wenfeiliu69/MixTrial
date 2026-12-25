@@ -1,0 +1,22 @@
+{
+  "reference": {
+    "cement": 376.0,
+    "slag": 0.0,
+    "ash": 0.0,
+    "water": 214.6,
+    "superplastic": 0.0,
+    "coarseagg": 1003.5,
+    "fineagg": 762.4,
+    "age": 28
+  },
+  "candidate": {
+    "cement": 182.0,
+    "slag": 45.2,
+    "ash": 122.0,
+    "water": 170.2,
+    "superplastic": 8.2,
+    "coarseagg": 1059.4,
+    "fineagg": 780.7,
+    "age": 28
+  }
+}

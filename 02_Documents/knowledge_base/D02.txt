@@ -1,0 +1,7 @@
+[D02-1] Engineering properties / Strength development. Concrete with ground granulated blast furnace slag (GGBFS) may gain strength more slowly at first than plain Portland cement concrete. Final strength can be similar. Cold conditions can make the slower early strength gain more pronounced. The FHWA report says that GGBFS concrete "develops strength at a somewhat slower rate".
+
+[D02-2] Construction procedures / Curing. Slag concrete may develop strength more slowly, so moisture retention may need to continue for longer. Review the curing conditions during a laboratory comparison. The report does not set one curing duration for every mixture.
+
+[D02-3] Engineering properties / Workability. In warm weather, a mix in which slag partially replaces cement can stay workable longer and lose less slump.
+
+[D02-4] Engineering properties / Heat of hydration. GGBFS can reduce the heat of hydration compared with ordinary Portland cement concrete. This is a heat property and is separate from measured compressive strength.

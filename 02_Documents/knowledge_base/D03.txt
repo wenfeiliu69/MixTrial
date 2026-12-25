@@ -1,0 +1,7 @@
+[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that "performance of the ash should be verified by testing in concrete."
+
+[D03-2] Fly ash / Loss on ignition. Loss on ignition comes mainly from volatile material, not carbon alone. It does not show the carbon adsorption capacity that affects the response to air-entraining agents.
+
+[D03-3] Slag cement / Specification. The reference cement chosen for a test can change the measured strength activity of slag cement and fly ash. Record which reference cement was used when comparing results.
+
+[D03-4] Introduction / common SCMs. The FHWA brief gives fly ash, slag cement and silica fume as examples of supplementary cementitious materials. These materials have different properties and reactions.

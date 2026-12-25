@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C1",
+    "type": "paraphrase",
+    "question": "Why can two fly ashes in the same class still behave differently in concrete?",
+    "expected": ["D03-1"]
+  },
+  {
+    "id": "C2",
+    "type": "multi-document",
+    "question": "What should be reviewed for moisture retention in slower slag concrete, and what should be verified when a fly ash supplier changes?",
+    "expected": ["D02-2", "D03-1"]
+  },
+  {
+    "id": "C3",
+    "type": "partial-evidence",
+    "question": "How can cold conditions affect early strength gain in GGBFS concrete, and what exact reduction in CO2 emissions will this mix achieve?",
+    "expected": ["D02-1"],
+    "unsupported_part": "CO2 emission reduction"
+  }
+]

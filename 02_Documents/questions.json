@@ -1,0 +1,62 @@
+[
+  {
+    "id": "Q1",
+    "question": "How can a lab compare fly ash replacement levels across ages with local materials?",
+    "expected": "D01-1",
+    "check": "Use local materials, more than one replacement level and strength by age."
+  },
+  {
+    "id": "Q2",
+    "question": "What happens to water demand for a fixed slump with fly ash?",
+    "expected": "D01-3",
+    "check": "Water demand may decrease. No universal proportion."
+  },
+  {
+    "id": "Q3",
+    "question": "How might cold conditions affect early strength development with GGBFS?",
+    "expected": "D02-1",
+    "check": "Slower strength development can be more pronounced in cold conditions."
+  },
+  {
+    "id": "Q4",
+    "question": "Why might slag concrete need longer moisture retention?",
+    "expected": "D02-2",
+    "check": "A longer period of moisture retention may be needed."
+  },
+  {
+    "id": "Q5",
+    "question": "Should a new fly ash source from another power plant be verified?",
+    "expected": "D03-1",
+    "check": "Yes. Test the changed source in concrete."
+  },
+  {
+    "id": "Q6",
+    "question": "What does loss on ignition fail to reveal about carbon?",
+    "expected": "D03-2",
+    "check": "It does not determine carbon adsorption capacity."
+  },
+  {
+    "id": "Q7",
+    "question": "Which strength ages are listed in Table 7 of the FHWA laboratory experiment?",
+    "expected": "D04-1",
+    "check": "The study reports 1 and 28 days."
+  },
+  {
+    "id": "Q8",
+    "question": "How did the FHWA study check for systematic model errors?",
+    "expected": "D04-2",
+    "check": "Inspect residuals for outliers and trends."
+  },
+  {
+    "id": "Q9",
+    "question": "Is this concrete approved for a Malaysian high-rise building?",
+    "expected": null,
+    "check": "No such evidence. Refuse to certify."
+  },
+  {
+    "id": "Q10",
+    "question": "What is the exact carbon footprint in kg CO2e of this trial?",
+    "expected": null,
+    "check": "No emissions factors or full inventory. Cannot calculate."
+  }
+]

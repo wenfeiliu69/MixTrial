@@ -1,0 +1,416 @@
+{
+  "retrieve_Q1": {
+    "method": "POST",
+    "path": "/retrieve",
+    "status_code": 200,
+    "response": {
+      "passages": [
+        {
+          "id": "D01-1",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            26
+          ],
+          "section": "Mix Design and Specification Requirements",
+          "text": "[D01-1] Mix Design and Specification Requirements. A fly ash trial can test several replacement levels. For each level, plot strength against age. Use the proposed local materials and keep the comparison conditions clear. The FHWA guide says, \"A mix design should be performed using the proposed construction materials.\""
+        },
+        {
+          "id": "D03-1",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\""
+        },
+        {
+          "id": "D01-2",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            23,
+            24,
+            30
+          ],
+          "section": "Benefits / Fig. 3-2 and lower early strength",
+          "text": "[D01-2] Benefits / Fig. 3-2 and lower early strength. A fly ash mixture may gain strength more slowly at early ages. It can gain more strength later. The age at which strength is measured therefore matters when results are compared."
+        }
+      ]
+    }
+  },
+  "qa_Q1": {
+    "method": "POST",
+    "path": "/qa",
+    "status_code": 200,
+    "response": {
+      "answer": "A fly ash trial can test several replacement levels, and for each level, strength can be plotted against age using the proposed local materials while keeping the comparison conditions clear [D01-1].",
+      "sources": [
+        {
+          "id": "D01-1",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            26
+          ],
+          "section": "Mix Design and Specification Requirements",
+          "text": "[D01-1] Mix Design and Specification Requirements. A fly ash trial can test several replacement levels. For each level, plot strength against age. Use the proposed local materials and keep the comparison conditions clear. The FHWA guide says, \"A mix design should be performed using the proposed construction materials.\""
+        }
+      ],
+      "passages": [
+        {
+          "id": "D01-1",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            26
+          ],
+          "section": "Mix Design and Specification Requirements",
+          "text": "[D01-1] Mix Design and Specification Requirements. A fly ash trial can test several replacement levels. For each level, plot strength against age. Use the proposed local materials and keep the comparison conditions clear. The FHWA guide says, \"A mix design should be performed using the proposed construction materials.\""
+        },
+        {
+          "id": "D03-1",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\""
+        },
+        {
+          "id": "D01-2",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            23,
+            24,
+            30
+          ],
+          "section": "Benefits / Fig. 3-2 and lower early strength",
+          "text": "[D01-2] Benefits / Fig. 3-2 and lower early strength. A fly ash mixture may gain strength more slowly at early ages. It can gain more strength later. The age at which strength is measured therefore matters when results are compared."
+        }
+      ]
+    }
+  },
+  "qa_Q9": {
+    "method": "POST",
+    "path": "/qa",
+    "status_code": 200,
+    "response": {
+      "answer": "INSUFFICIENT EVIDENCE",
+      "sources": [],
+      "passages": [
+        {
+          "id": "D03-4",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            1
+          ],
+          "section": "Introduction / common SCMs",
+          "text": "[D03-4] Introduction / common SCMs. The FHWA brief gives fly ash, slag cement and silica fume as examples of supplementary cementitious materials. These materials have different properties and reactions."
+        },
+        {
+          "id": "D03-1",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\""
+        },
+        {
+          "id": "D03-3",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            4
+          ],
+          "section": "Slag cement / Specification",
+          "text": "[D03-3] Slag cement / Specification. The reference cement chosen for a test can change the measured strength activity of slag cement and fly ash. Record which reference cement was used when comparing results."
+        }
+      ]
+    }
+  },
+  "predict_reference": {
+    "method": "POST",
+    "path": "/predict",
+    "status_code": 200,
+    "response": {
+      "mpa": 29.677,
+      "age_days": 28,
+      "version": "mixtrial-01",
+      "training_cv_mae": 3.95746,
+      "unseen_age": false,
+      "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+    }
+  },
+  "predict_candidate": {
+    "method": "POST",
+    "path": "/predict",
+    "status_code": 200,
+    "response": {
+      "mpa": 30.737,
+      "age_days": 28,
+      "version": "mixtrial-01",
+      "training_cv_mae": 3.95746,
+      "unseen_age": false,
+      "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+    }
+  },
+  "compare": {
+    "method": "POST",
+    "path": "/compare",
+    "status_code": 200,
+    "response": {
+      "reference": {
+        "mpa": 29.677,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "candidate": {
+        "mpa": 30.737,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "age_days": 28,
+      "candidate_minus_reference_mpa": 1.06,
+      "cement_reduction_kg_m3": 194.0,
+      "close_gap": true,
+      "review_note": "Small predicted difference. Prioritise paired testing before ranking.",
+      "limitation": "The comparison band is one training CV MAE. It is a project heuristic, not a tolerance or confidence interval. No certification, safety or emissions claim."
+    }
+  },
+  "agent_full": {
+    "method": "POST",
+    "path": "/agent",
+    "status_code": 200,
+    "response": {
+      "answer": "The reference mix is predicted to achieve 29.677 MPa at 28 days. The candidate mix is predicted to achieve 30.737 MPa at 28 days. The prediction tool flagged a close gap, indicating that paired testing should  be prioritized before ranking the mixes. According to FHWA documentation, the reference cement chosen for a test can change the measured strength activity of slag cement and fly ash, and the performance of an ash source should be verified by testing in concrete [D03-3, D03-1]. A pending review card has been saved with ID d4ceaed7-17cf-4be7-b548-4824e8408955.",
+      "tools_used": [
+        "predict_pair",
+        "find_evidence",
+        "save_review"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "tools_called": [
+            "predict_pair",
+            "find_evidence",
+            "save_review"
+          ],
+          "valid": true,
+          "issues": []
+        }
+      ],
+      "successful_attempt": 1,
+      "prediction": {
+        "reference": {
+          "mpa": 29.677,
+          "age_days": 28,
+          "version": "mixtrial-01",
+          "training_cv_mae": 3.95746,
+          "unseen_age": false,
+          "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+        },
+        "candidate": {
+          "mpa": 30.737,
+          "age_days": 28,
+          "version": "mixtrial-01",
+          "training_cv_mae": 3.95746,
+          "unseen_age": false,
+          "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+        },
+        "age_days": 28,
+        "candidate_minus_reference_mpa": 1.06,
+        "cement_reduction_kg_m3": 194.0,
+        "close_gap": true,
+        "review_note": "Small predicted difference. Prioritise paired testing before ranking.",
+        "limitation": "The comparison band is one training CV MAE. It is a project heuristic, not a tolerance or confidence interval. No certification, safety or emissions claim."
+      },
+      "sources": [
+        {
+          "id": "D03-1",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\""
+        },
+        {
+          "id": "D03-3",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            4
+          ],
+          "section": "Slag cement / Specification",
+          "text": "[D03-3] Slag cement / Specification. The reference cement chosen for a test can change the measured strength activity of slag cement and fly ash. Record which reference cement was used when comparing results."
+        }
+      ],
+      "saved_id": "d4ceaed7-17cf-4be7-b548-4824e8408955",
+      "status": "pending human review",
+      "record_state": "finalized"
+    }
+  },
+  "agent_request": {
+    "request_id": "d4ceaed7-17cf-4be7-b548-4824e8408955",
+    "question": "Compare these two 28-day trial mixes. Give the predicted strengths, retrieve FHWA evidence for the laboratory, explain the result, and save a pending review card.",
+    "pair": {
+      "reference": {
+        "cement": 376.0,
+        "slag": 0.0,
+        "ash": 0.0,
+        "water": 214.6,
+        "superplastic": 0.0,
+        "coarseagg": 1003.5,
+        "fineagg": 762.4,
+        "age": 28
+      },
+      "candidate": {
+        "cement": 182.0,
+        "slag": 45.2,
+        "ash": 122.0,
+        "water": 170.2,
+        "superplastic": 8.2,
+        "coarseagg": 1059.4,
+        "fineagg": 780.7,
+        "age": 28
+      }
+    },
+    "save": true
+  },
+  "saved_review": {
+    "method": "GET",
+    "path": "/reviews/d4ceaed7-17cf-4be7-b548-4824e8408955",
+    "status_code": 200,
+    "response": {
+      "id": "d4ceaed7-17cf-4be7-b548-4824e8408955",
+      "created_utc": "2026-12-23 15:00:05",
+      "comparison": {
+        "age_days": 28,
+        "candidate": {
+          "age_days": 28,
+          "mpa": 30.737,
+          "training_cv_mae": 3.95746,
+          "unseen_age": false,
+          "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar.",
+          "version": "mixtrial-01"
+        },
+        "candidate_minus_reference_mpa": 1.06,
+        "cement_reduction_kg_m3": 194.0,
+        "close_gap": true,
+        "limitation": "The comparison band is one training CV MAE. It is a project heuristic, not a tolerance or confidence interval. No certification, safety or emissions claim.",
+        "reference": {
+          "age_days": 28,
+          "mpa": 29.677,
+          "training_cv_mae": 3.95746,
+          "unseen_age": false,
+          "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar.",
+          "version": "mixtrial-01"
+        },
+        "review_note": "Small predicted difference. Prioritise paired testing before ranking."
+      },
+      "final_answer": "The reference mix is predicted to achieve 29.677 MPa at 28 days. The candidate mix is predicted to achieve 30.737 MPa at 28 days. The prediction tool flagged a close gap, indicating that paired testing should  be prioritized before ranking the mixes. According to FHWA documentation, the reference cement chosen for a test can change the measured strength activity of slag cement and fly ash, and the performance of an ash source should be verified by testing in concrete [D03-3, D03-1]. A pending review card has been saved with ID d4ceaed7-17cf-4be7-b548-4824e8408955.",
+      "final_answer_sources": [
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\"",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D03-3",
+          "pages": [
+            4
+          ],
+          "section": "Slag cement / Specification",
+          "text": "[D03-3] Slag cement / Specification. The reference cement chosen for a test can change the measured strength activity of slag cement and fly ash. Record which reference cement was used when comparing results.",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ],
+      "note": "Reference cement choice can alter measured strength activity for slag and ash [D03-3], and performance of fly ash should be verified by testing in concrete [D03-1].",
+      "note_sources": [
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\"",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D03-3",
+          "pages": [
+            4
+          ],
+          "section": "Slag cement / Specification",
+          "text": "[D03-3] Slag cement / Specification. The reference cement chosen for a test can change the measured strength activity of slag cement and fly ash. Record which reference cement was used when comparing results.",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ],
+      "origin": "agent",
+      "request": {
+        "pair": {
+          "candidate": {
+            "age": 28,
+            "ash": 122.0,
+            "cement": 182.0,
+            "coarseagg": 1059.4,
+            "fineagg": 780.7,
+            "slag": 45.2,
+            "superplastic": 8.2,
+            "water": 170.2
+          },
+          "reference": {
+            "age": 28,
+            "ash": 0.0,
+            "cement": 376.0,
+            "coarseagg": 1003.5,
+            "fineagg": 762.4,
+            "slag": 0.0,
+            "superplastic": 0.0,
+            "water": 214.6
+          }
+        },
+        "question": "Compare these two 28-day trial mixes. Give the predicted strengths, retrieve FHWA evidence for the laboratory, explain the result, and save a pending review card.",
+        "request_id": "d4ceaed7-17cf-4be7-b548-4824e8408955",
+        "save": true
+      },
+      "status": "Pending human review",
+      "record_state": "finalized"
+    }
+  },
+  "after_dockerfile_rebuild": {
+    "agent_status": 200,
+    "saved_id": "b918cd55-3c59-46dd-9b0a-172663c33ccc",
+    "record_state": "finalized",
+    "tools_used": [
+      "predict_pair",
+      "find_evidence",
+      "save_review"
+    ],
+    "readback_status": 200,
+    "readback_record_state": "finalized"
+  }
+}

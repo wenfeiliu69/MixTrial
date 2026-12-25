@@ -1,0 +1,10 @@
+.env
+.venv/
+*.db
+*.sqlite3
+__pycache__/
+.ipynb_checkpoints/
+*.log
+chroma_db/
+09_Class/
+08_Submission/

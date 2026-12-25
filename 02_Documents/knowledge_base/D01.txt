@@ -1,0 +1,7 @@
+[D01-1] Mix Design and Specification Requirements. A fly ash trial can test several replacement levels. For each level, plot strength against age. Use the proposed local materials and keep the comparison conditions clear. The FHWA guide says, "A mix design should be performed using the proposed construction materials."
+
+[D01-2] Benefits / Fig. 3-2 and lower early strength. A fly ash mixture may gain strength more slowly at early ages. It can gain more strength later. The age at which strength is measured therefore matters when results are compared.
+
+[D01-3] Benefits / Water demand. At the same target slump, concrete with fly ash can need less water; the change depends on the mix and is not a fixed reduction factor.
+
+[D01-4] Other Constituents / Cement. Compatibility can vary between different pairs of cement and fly ash. Test the particular cement and fly ash together, even if the cement has already been tested on its own.

@@ -1,0 +1,45 @@
+{
+  "corpus": {
+    "documents": 4,
+    "passages": 15,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "vector_store": "Chroma",
+    "similarity": "cosine",
+    "top_k": 3
+  },
+  "retrieval": {
+    "answerable_questions": 8,
+    "hit_at_1": 8,
+    "hit_at_3": 8,
+    "mrr_at_3": 1.0,
+    "unanswerable_questions": 2
+  },
+  "answer_generation": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite",
+    "questions_received": 10,
+    "expected_citation_present": 8,
+    "exact_abstentions_on_unanswerable": 2,
+    "correctness_answerable": 8,
+    "grounded_answerable": 8,
+    "citation_accuracy_answerable": 8,
+    "manual_review_file": "rag_answer_review.csv",
+    "review_method": "Each saved answer was compared by hand with its retrieved passages and scored 1 or 0 for correctness, grounding and citation accuracy."
+  },
+  "retrieval_results_file": "rag_retrieval.json",
+  "answer_results_file": "live_qa_results.json",
+  "notes": "The retrieval and answer results come from the running FastAPI services. The answer review is a manual comparison of each response with its retrieved passages.",
+  "additional_challenge": {
+    "questions": 3,
+    "results_file": "rag_challenge_results.json",
+    "review_file": "rag_challenge_review.csv",
+    "outcomes": {
+      "C1": "correct paraphrase with D03-1",
+      "C2": "correct multi-document answer with D02-2 and D03-1",
+      "C3": "partial answer: supported cold-weather part answered with D02-1; CO2 reduction reported as unsupported"
+    }
+  },
+  "source_metadata": "sources.json stores official PDF URLs, PDF page numbers, section names, report numbers and SHA-256 values.",
+  "order_check_file": "rag_order_check.json"
+}

@@ -1,0 +1,5 @@
+[D04-1] §3.5.1 Measured responses / Table 7. In this FHWA laboratory experiment, Table 7 lists slump, strength at one day and at 28 days, and charge passed in the RCT. Batch cost was estimated separately. These are results from this study and are not general compliance limits.
+
+[D04-2] §3.5.1 Results and analysis. The report fits least-squares models and checks residuals for trends and outliers. Its detailed example uses 28-day strength. The report says the models were "validated (by examining the residuals for trends and outliers)".
+
+[D04-3] §3.5.1 Cost estimate. The research team estimated batch cost per cubic metre using material amounts and approximate prices from a local supplier. A strength prediction alone cannot give this cost estimate.

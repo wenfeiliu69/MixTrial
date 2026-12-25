@@ -1,0 +1,16 @@
+# The backend image is built from the project root. Exclude everything first,
+# then allow only the files copied by 04_App/backend/Dockerfile.
+# .env, .venv, notebooks and test evidence are not sent to the Docker build.
+**
+!04_App/
+!04_App/requirements-pilot.txt
+!04_App/backend/
+!04_App/backend/*.py
+!04_App/backend/requirements.txt
+!04_App/artifacts/
+!04_App/artifacts/model_info.json
+!04_App/artifacts/strength_model.joblib
+!02_Documents/
+!02_Documents/sources.json
+!02_Documents/knowledge_base/
+!02_Documents/knowledge_base/*.txt

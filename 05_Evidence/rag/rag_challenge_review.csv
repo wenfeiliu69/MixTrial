@@ -1,0 +1,4 @@
+﻿ID,Type,Result,Review_note
+C1,paraphrase,Pass,"Correct paraphrase. Cites D03-1 and says that supplier, plant, fuel or combustion conditions can change performance, even within one class."
+C2,multi-document,Pass,"Correctly combines two passages: D02-2 for reviewing curing and moisture retention, and D03-1 for verifying a changed fly ash source."
+C3,partial-evidence,Partial answer,Answers the supported part: cold conditions can make the slower early strength gain more pronounced [D02-1]. It states that evidence for the exact CO2 reduction is insufficient and gives no invented value.

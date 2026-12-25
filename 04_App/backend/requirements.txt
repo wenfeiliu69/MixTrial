@@ -1,0 +1,13 @@
+-r ../requirements-pilot.txt
+haystack-ai==3.6.0
+google-genai-haystack==8.0.3
+google-genai==3.12.0
+sentence-transformers-haystack==2.2.0
+sentence-transformers==6.3.0
+chroma-haystack==6.0.2
+chromadb==1.5.9
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+transformers==5.27.1
+httpx2==2.18.1
+socksio==1.0.0

@@ -1,0 +1,55 @@
+{
+  "method": "streamlit.testing.v1.AppTest against running Compose API",
+  "compare_only": {
+    "exceptions": 0,
+    "metrics": [
+      [
+        "Reference",
+        "29.677 MPa"
+      ],
+      [
+        "Candidate",
+        "30.737 MPa"
+      ],
+      [
+        "Cement reduction",
+        "194.0 kg/m³"
+      ]
+    ],
+    "errors": []
+  },
+  "agent_mode": {
+    "first_request_id": "96211ac9-cc6b-43db-8691-3ee82336ac03",
+    "second_click_same_request_id": "96211ac9-cc6b-43db-8691-3ee82336ac03",
+    "same_id_after_repeat_click": true,
+    "first_success": [
+      "Pending review · 96211ac9-cc6b-43db-8691-3ee82336ac03"
+    ],
+    "second_success": [
+      "Pending review · 96211ac9-cc6b-43db-8691-3ee82336ac03"
+    ],
+    "last_request_contains_request_id": false,
+    "exceptions": 0,
+    "saved_id": "96211ac9-cc6b-43db-8691-3ee82336ac03"
+  },
+  "mode_switch": {
+    "after_switch_to": "Document QA",
+    "old_result_displayed": false,
+    "result_cleared": true
+  },
+  "saved_record": {
+    "http": 200,
+    "status": "Pending human review",
+    "record_state": "finalized",
+    "has_final_answer": true,
+    "note_sources": [
+      "D01-1",
+      "D01-4",
+      "D03-1"
+    ],
+    "final_answer_sources": [
+      "D01-4",
+      "D03-1"
+    ]
+  }
+}

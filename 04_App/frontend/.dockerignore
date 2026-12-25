@@ -1,0 +1,5 @@
+# The frontend build only needs these three files. Keep .env out of it.
+**
+!app.py
+!pair.json
+!requirements.txt

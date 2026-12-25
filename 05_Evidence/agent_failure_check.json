@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-24T12:41:02+08:00",
+  "method": "Actual agent.run and tool functions, with a scripted Agent object and a local temporary records service. No external LLM call was made.",
+  "agent_error": {
+    "status": 503,
+    "detail": {
+      "message": "The hosted model is busy. Please try again or query the saved record.",
+      "saved_id": "d2d6fcaa-4d42-4225-86ec-8c8fbfd0e5b7",
+      "record_state": "draft_saved",
+      "query": "GET /reviews/d2d6fcaa-4d42-4225-86ec-8c8fbfd0e5b7"
+    }
+  },
+  "readback_http": 200,
+  "readback_status": "Pending human review",
+  "readback_record_state": "draft_saved",
+  "has_note": true,
+  "has_final_answer": false,
+  "saved_id": "d2d6fcaa-4d42-4225-86ec-8c8fbfd0e5b7"
+}

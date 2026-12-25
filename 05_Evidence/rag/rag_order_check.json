@@ -1,0 +1,33 @@
+{
+  "method": "Preset model text passed through the real rag.answer validation function; retrieval ran on the same knowledge base and no external LLM was called.",
+  "results": [
+    {
+      "case": "insufficient_first",
+      "preset_model_text": "INSUFFICIENT EVIDENCE for the exact CO2 reduction. Cold conditions can make the slower early strength gain of GGBFS concrete more pronounced [D02-1].",
+      "answer": "INSUFFICIENT EVIDENCE for the exact CO2 reduction. Cold conditions can make the slower early strength gain of GGBFS concrete more pronounced [D02-1].",
+      "sources": [
+        "D02-1"
+      ],
+      "http_error": null,
+      "contains_trailing_supported_part": true
+    },
+    {
+      "case": "answer_first",
+      "preset_model_text": "Cold conditions can make the slower early strength gain of GGBFS concrete more pronounced [D02-1]. INSUFFICIENT EVIDENCE for the exact CO2 reduction.",
+      "answer": "Cold conditions can make the slower early strength gain of GGBFS concrete more pronounced [D02-1]. INSUFFICIENT EVIDENCE for the exact CO2 reduction.",
+      "sources": [
+        "D02-1"
+      ],
+      "http_error": null,
+      "contains_trailing_supported_part": true
+    },
+    {
+      "case": "exact_refusal",
+      "preset_model_text": "INSUFFICIENT EVIDENCE",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "sources": [],
+      "http_error": null,
+      "contains_trailing_supported_part": false
+    }
+  ]
+}

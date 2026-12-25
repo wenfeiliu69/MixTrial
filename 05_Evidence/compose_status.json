@@ -1,0 +1,145 @@
+{
+  "checked_at": "2026-12-24T11:02:44+08:00",
+  "services": [
+    {
+      "Service": "agent",
+      "Name": "mixtrial-agent-1",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up 49 seconds (healthy)",
+      "Image": "liuwenfei/mixtrial-backend:trial01"
+    },
+    {
+      "Service": "api",
+      "Name": "mixtrial-api-1",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up 43 seconds (healthy)",
+      "Image": "liuwenfei/mixtrial-backend:trial01"
+    },
+    {
+      "Service": "frontend",
+      "Name": "mixtrial-frontend-1",
+      "State": "running",
+      "Health": "",
+      "Status": "Up 37 seconds",
+      "Image": "liuwenfei/mixtrial-frontend:trial01"
+    },
+    {
+      "Service": "model",
+      "Name": "mixtrial-model-1",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up About a minute (healthy)",
+      "Image": "liuwenfei/mixtrial-backend:trial01"
+    },
+    {
+      "Service": "rag",
+      "Name": "mixtrial-rag-1",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up About a minute (healthy)",
+      "Image": "liuwenfei/mixtrial-backend:trial01"
+    },
+    {
+      "Service": "records",
+      "Name": "mixtrial-records-1",
+      "State": "running",
+      "Health": "healthy",
+      "Status": "Up About a minute (healthy)",
+      "Image": "liuwenfei/mixtrial-backend:trial01"
+    }
+  ],
+  "local_images": {
+    "liuwenfei/mixtrial-backend:trial01": {
+      "id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "repo_digests": [
+        "liuwenfei/mixtrial-backend@sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384"
+      ],
+      "size": 3372564552
+    },
+    "liuwenfei/mixtrial-frontend:trial01": {
+      "id": "sha256:427bf3053945e74b198918b0a3debd4edd3d0eec611c55bc0962a009ad537831",
+      "repo_digests": [
+        "liuwenfei/mixtrial-frontend@sha256:427bf3053945e74b198918b0a3debd4edd3d0eec611c55bc0962a009ad537831"
+      ],
+      "size": 798951600
+    }
+  },
+  "dockerhub": {
+    "mixtrial-backend": {
+      "repository_http": 200,
+      "is_private": false,
+      "tag_http": 200,
+      "tag_digest": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "size": 718771642,
+      "url": "https://hub.docker.com/r/liuwenfei/mixtrial-backend"
+    },
+    "mixtrial-frontend": {
+      "repository_http": 200,
+      "is_private": false,
+      "tag_http": 200,
+      "tag_digest": "sha256:427bf3053945e74b198918b0a3debd4edd3d0eec611c55bc0962a009ad537831",
+      "size": 182707636,
+      "url": "https://hub.docker.com/r/liuwenfei/mixtrial-frontend"
+    }
+  },
+  "image_id_checks": [
+    {
+      "service": "agent",
+      "container": "mixtrial-agent-1",
+      "image_tag": "liuwenfei/mixtrial-backend:trial01",
+      "container_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "local_tag_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "matches_local_tag": true,
+      "matches_dockerhub_digest": true
+    },
+    {
+      "service": "api",
+      "container": "mixtrial-api-1",
+      "image_tag": "liuwenfei/mixtrial-backend:trial01",
+      "container_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "local_tag_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "matches_local_tag": true,
+      "matches_dockerhub_digest": true
+    },
+    {
+      "service": "frontend",
+      "container": "mixtrial-frontend-1",
+      "image_tag": "liuwenfei/mixtrial-frontend:trial01",
+      "container_image_id": "sha256:427bf3053945e74b198918b0a3debd4edd3d0eec611c55bc0962a009ad537831",
+      "local_tag_image_id": "sha256:427bf3053945e74b198918b0a3debd4edd3d0eec611c55bc0962a009ad537831",
+      "matches_local_tag": true,
+      "matches_dockerhub_digest": true
+    },
+    {
+      "service": "model",
+      "container": "mixtrial-model-1",
+      "image_tag": "liuwenfei/mixtrial-backend:trial01",
+      "container_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "local_tag_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "matches_local_tag": true,
+      "matches_dockerhub_digest": true
+    },
+    {
+      "service": "rag",
+      "container": "mixtrial-rag-1",
+      "image_tag": "liuwenfei/mixtrial-backend:trial01",
+      "container_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "local_tag_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "matches_local_tag": true,
+      "matches_dockerhub_digest": true
+    },
+    {
+      "service": "records",
+      "container": "mixtrial-records-1",
+      "image_tag": "liuwenfei/mixtrial-backend:trial01",
+      "container_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "local_tag_image_id": "sha256:d2db761940440783694bdb4e06191602be9b4837f16aa2f74042d716e0ac5384",
+      "matches_local_tag": true,
+      "matches_dockerhub_digest": true
+    }
+  ],
+  "compose_ps_after_force_recreate": "NAME                  IMAGE                                 COMMAND                  SERVICE    CREATED              STATUS                        PORTS\nmixtrial-agent-1      liuwenfei/mixtrial-backend:trial01    \"python -m uvicorn a…\"   agent      About a minute ago   Up 53 seconds (healthy)       8000/tcp\nmixtrial-api-1        liuwenfei/mixtrial-backend:trial01    \"python -m uvicorn m…\"   api        About a minute ago   Up 47 seconds (healthy)       127.0.0.1:8000->8000/tcp\nmixtrial-frontend-1   liuwenfei/mixtrial-frontend:trial01   \"python -m streamlit…\"   frontend   About a minute ago   Up 41 seconds                 127.0.0.1:8501->8501/tcp\nmixtrial-model-1      liuwenfei/mixtrial-backend:trial01    \"python -m uvicorn p…\"   model      About a minute ago   Up About a minute (healthy)   8000/tcp\nmixtrial-rag-1        liuwenfei/mixtrial-backend:trial01    \"python -m uvicorn r…\"   rag        About a minute ago   Up About a minute (healthy)   8000/tcp\nmixtrial-records-1    liuwenfei/mixtrial-backend:trial01    \"python -m uvicorn r…\"   records    About a minute ago   Up About a minute (healthy)   8000/tcp",
+  "compose_images_after_force_recreate": "CONTAINER             REPOSITORY                    TAG                 PLATFORM            IMAGE ID            SIZE                CREATED\nmixtrial-agent-1      liuwenfei/mixtrial-backend    trial01             linux/amd64         d2db76194044        3.37GB              12 hours ago\nmixtrial-api-1        liuwenfei/mixtrial-backend    trial01             linux/amd64         d2db76194044        3.37GB              12 hours ago\nmixtrial-frontend-1   liuwenfei/mixtrial-frontend   trial01             linux/amd64         427bf3053945        799MB               12 hours ago\nmixtrial-model-1      liuwenfei/mixtrial-backend    trial01             linux/amd64         d2db76194044        3.37GB              12 hours ago\nmixtrial-rag-1        liuwenfei/mixtrial-backend    trial01             linux/amd64         d2db76194044        3.37GB              12 hours ago\nmixtrial-records-1    liuwenfei/mixtrial-backend    trial01             linux/amd64         d2db76194044        3.37GB              12 hours ago"
+}

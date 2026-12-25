@@ -1,0 +1,157 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "POST /qa",
+  "checked_at": "2026-12-23T22:55:37+08:00",
+  "note": "Additional harder questions; not included in the main 10-question metrics.",
+  "results": [
+    {
+      "id": "C1",
+      "type": "paraphrase",
+      "question": "Why can two fly ashes in the same class still behave differently in concrete?",
+      "expected": [
+        "D03-1"
+      ],
+      "http_status": 200,
+      "retrieved": [
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D01-3",
+          "pages": [
+            23
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        },
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ],
+      "answer": "Two fly ashes in the same class can still behave differently in concrete because changing the fly ash supplier, power plant, fuel, or combustion conditions can change how the ash performs [D03-1].",
+      "sources": [
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "type": "multi-document",
+      "question": "What should be reviewed for moisture retention in slower slag concrete, and what should be verified when a fly ash supplier changes?",
+      "expected": [
+        "D02-2",
+        "D03-1"
+      ],
+      "http_status": 200,
+      "retrieved": [
+        {
+          "id": "D02-2",
+          "pages": [
+            60
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D01-3",
+          "pages": [
+            23
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ],
+      "answer": "For moisture retention in  slower slag concrete, the curing conditions should be reviewed during a laboratory comparison [D02-2]. When a fly ash supplier changes, the performance of the ash should be verified by testing in concrete [D03-1].",
+      "sources": [
+        {
+          "id": "D02-2",
+          "pages": [
+            60
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "type": "partial-evidence",
+      "question": "How can cold conditions affect early strength gain in GGBFS concrete, and what exact reduction in CO2 emissions will this mix achieve?",
+      "expected": [
+        "D02-1"
+      ],
+      "unsupported_part": "CO2 emission reduction",
+      "http_status": 200,
+      "retrieved": [
+        {
+          "id": "D02-1",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-4",
+          "pages": [
+            59
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-3",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        }
+      ],
+      "answer": "Cold conditions can make the slower early strength gain of GGBFS concrete more pronounced [D02-1]. The available evidence is insufficient to state what exact reduction in CO2 emissions this mix will achieve [D02-1, D02-3, D02-4].",
+      "sources": [
+        {
+          "id": "D02-1",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-4",
+          "pages": [
+            59
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-3",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        }
+      ]
+    }
+  ]
+}

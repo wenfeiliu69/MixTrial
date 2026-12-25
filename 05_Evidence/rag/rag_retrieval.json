@@ -1,0 +1,363 @@
+{
+  "checked_at": "2026-12-23T22:55:26+08:00",
+  "endpoint": "POST /retrieve through FastAPI gateway on 127.0.0.1:8000",
+  "python_in_local_env": "3.12.10",
+  "stats": {
+    "n_answerable": 8,
+    "hit1": 8,
+    "hit3": 8,
+    "mrr3": 1.0,
+    "n_unanswerable": 2
+  },
+  "cases": [
+    {
+      "id": "Q1",
+      "question": "How can a lab compare fly ash replacement levels across ages with local materials?",
+      "expected": "D01-1",
+      "top3": [
+        "D01-1",
+        "D03-1",
+        "D01-2"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D01-2",
+          "pages": [
+            23,
+            24,
+            30
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "What happens to water demand for a fixed slump with fly ash?",
+      "expected": "D01-3",
+      "top3": [
+        "D01-3",
+        "D03-1",
+        "D03-2"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D01-3",
+          "pages": [
+            23
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D03-2",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "How might cold conditions affect early strength development with GGBFS?",
+      "expected": "D02-1",
+      "top3": [
+        "D02-1",
+        "D02-4",
+        "D01-2"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D02-1",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-4",
+          "pages": [
+            59
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D01-2",
+          "pages": [
+            23,
+            24,
+            30
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "Why might slag concrete need longer moisture retention?",
+      "expected": "D02-2",
+      "top3": [
+        "D02-2",
+        "D02-3",
+        "D02-1"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D02-2",
+          "pages": [
+            60
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-3",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        },
+        {
+          "id": "D02-1",
+          "pages": [
+            58
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "Should a new fly ash source from another power plant be verified?",
+      "expected": "D03-1",
+      "top3": [
+        "D03-1",
+        "D01-4",
+        "D01-1"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D01-4",
+          "pages": [
+            28
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        },
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "What does loss on ignition fail to reveal about carbon?",
+      "expected": "D03-2",
+      "top3": [
+        "D03-2",
+        "D03-1",
+        "D01-3"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D03-2",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D01-3",
+          "pages": [
+            23
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "Which strength ages are listed in Table 7 of the FHWA laboratory experiment?",
+      "expected": "D04-1",
+      "top3": [
+        "D04-1",
+        "D01-2",
+        "D01-1"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D04-1",
+          "pages": [
+            33,
+            32
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf"
+        },
+        {
+          "id": "D01-2",
+          "pages": [
+            23,
+            24,
+            30
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        },
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "question": "How did the FHWA study check for systematic model errors?",
+      "expected": "D04-2",
+      "top3": [
+        "D04-2",
+        "D04-1",
+        "D01-1"
+      ],
+      "expected_rank": 1,
+      "top3_sources": [
+        {
+          "id": "D04-2",
+          "pages": [
+            32
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf"
+        },
+        {
+          "id": "D04-1",
+          "pages": [
+            33,
+            32
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf"
+        },
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "question": "Is this concrete approved for a Malaysian high-rise building?",
+      "expected": null,
+      "top3": [
+        "D03-4",
+        "D03-1",
+        "D03-3"
+      ],
+      "expected_rank": null,
+      "top3_sources": [
+        {
+          "id": "D03-4",
+          "pages": [
+            1
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        },
+        {
+          "id": "D03-3",
+          "pages": [
+            4
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "What is the exact carbon footprint in kg CO2e of this trial?",
+      "expected": null,
+      "top3": [
+        "D04-1",
+        "D04-3",
+        "D03-2"
+      ],
+      "expected_rank": null,
+      "top3_sources": [
+        {
+          "id": "D04-1",
+          "pages": [
+            33,
+            32
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf"
+        },
+        {
+          "id": "D04-3",
+          "pages": [
+            32
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf"
+        },
+        {
+          "id": "D03-2",
+          "pages": [
+            3
+          ],
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf"
+        }
+      ]
+    }
+  ]
+}

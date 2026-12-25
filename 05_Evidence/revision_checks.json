@@ -1,0 +1,373 @@
+{
+  "recorded_local_time": "2026-12-25T23:42:30+08:00",
+  "scope": "Post-fix regression evidence for the December 25 revision. No model refit; no external LLM call was made for the controlled Agent/frontend error tests.",
+  "precision": {
+    "method": "Imported the updated predictor/common modules directly with the saved strength_model.joblib. common.call was routed in-process to the updated prediction function.",
+    "boundary_mix_104_reference": {
+      "mpa": 40.034,
+      "mpa_raw": 40.03433333333332,
+      "age_days": 28,
+      "version": "mixtrial-01",
+      "training_cv_mae": 3.95746,
+      "training_cv_mae_raw": 3.957458641118677,
+      "unseen_age": false,
+      "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+    },
+    "boundary_mix_198_candidate": {
+      "mpa": 43.992,
+      "mpa_raw": 43.99159999999999,
+      "age_days": 28,
+      "version": "mixtrial-01",
+      "training_cv_mae": 3.95746,
+      "training_cv_mae_raw": 3.957458641118677,
+      "unseen_age": false,
+      "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+    },
+    "raw_gap_mpa": 3.957266666666669,
+    "raw_cv_mae_threshold_mpa": 3.957458641118677,
+    "close_gap": true,
+    "displayed_reference_mpa": 40.034,
+    "displayed_candidate_mpa": 43.992,
+    "displayed_difference_mpa": 3.958,
+    "raw_fields_in_public_comparison": false,
+    "default_pair": {
+      "close_gap": true,
+      "gap": 1.06,
+      "reference": 29.677,
+      "candidate": 30.737,
+      "note": "Small predicted difference. Prioritise paired testing before ranking."
+    },
+    "notebook_agreement_recomputed_from_raw_predictions": [
+      {
+        "close_gap": true,
+        "pairs": 529,
+        "matching": 353,
+        "agreement": 0.667296786389414
+      },
+      {
+        "close_gap": false,
+        "pairs": 2708,
+        "matching": 2567,
+        "agreement": 0.9479320531757754
+      }
+    ],
+    "pre_fix_live_api": {
+      "predict_104_http": 200,
+      "predict_104": {
+        "mpa": 40.034,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "predict_198_http": 200,
+      "predict_198": {
+        "mpa": 43.992,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "compare_http": 200,
+      "compare": {
+        "reference": {
+          "mpa": 40.034,
+          "age_days": 28,
+          "version": "mixtrial-01",
+          "training_cv_mae": 3.95746,
+          "unseen_age": false,
+          "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+        },
+        "candidate": {
+          "mpa": 43.992,
+          "age_days": 28,
+          "version": "mixtrial-01",
+          "training_cv_mae": 3.95746,
+          "unseen_age": false,
+          "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+        },
+        "age_days": 28,
+        "candidate_minus_reference_mpa": 3.958,
+        "cement_reduction_kg_m3": -312.6,
+        "close_gap": false,
+        "review_note": "Record the estimated difference for physical verification.",
+        "limitation": "The comparison band is one training CV MAE. It is a project heuristic, not a tolerance or confidence interval. No certification, safety or emissions claim."
+      }
+    }
+  },
+  "records": {
+    "method": "Updated records FastAPI app via TestClient with a temporary SQLite database.",
+    "immutable_finalized_answer": {
+      "after_create": "draft_saved",
+      "first_attach_http": 200,
+      "first_answer": "first validated answer",
+      "second_attach_http": 200,
+      "second_answer": "first validated answer",
+      "second_sources": [
+        {
+          "id": "D01-1"
+        }
+      ],
+      "overwritten": false,
+      "read_after": "first validated answer"
+    }
+  },
+  "agent": {
+    "method": "Updated agent /agent endpoint with scripted FakeAgent and local test doubles for RAG/LLM; real agent tool functions, updated records TestClient and temporary SQLite. Three attempts were exercised in the failure cases.",
+    "draft_failure": {
+      "http": 502,
+      "agent_record_state": "draft_saved",
+      "database_record_state": "draft_saved"
+    },
+    "unknown_failure": {
+      "http": 502,
+      "agent_record_state": "unknown",
+      "record_lookup_http": 404
+    },
+    "first_success": {
+      "http": 200,
+      "record_state": "finalized",
+      "answer": "Paired laboratory testing is recommended for these candidate materials [D01-1].",
+      "tools_used": [
+        "predict_pair",
+        "find_evidence",
+        "save_review"
+      ],
+      "saved_id": "ff532d61-a0c9-4e78-8d1d-9ac5f1b849cc"
+    },
+    "finalized_retry_failure": {
+      "http": 502,
+      "agent_record_state": "finalized",
+      "database_record_state": "finalized",
+      "original_answer_preserved": true,
+      "database_answer": "Paired laboratory testing is recommended for these candidate materials [D01-1]."
+    },
+    "successful_retry": {
+      "http": 200,
+      "answer_returned": "Paired laboratory testing is recommended for these candidate materials [D01-1].",
+      "answer_in_database": "Paired laboratory testing is recommended for these candidate materials [D01-1].",
+      "sources_returned": [
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "section": "Mix Design",
+          "text": "[D01-1] Synthetic evidence returned only by the local test double.",
+          "title": "FHWA test passage",
+          "url": "https://example.invalid/passage"
+        }
+      ],
+      "sources_in_database": [
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ],
+          "section": "Mix Design",
+          "text": "[D01-1] Synthetic evidence returned only by the local test double.",
+          "title": "FHWA test passage",
+          "url": "https://example.invalid/passage"
+        }
+      ],
+      "overwritten": false,
+      "record_state": "finalized"
+    }
+  },
+  "frontend": {
+    "method": "streamlit.testing.v1.AppTest on updated frontend app.py. Stale-result checks used the still-running pre-fix Compose API for Compare only; failure-message checks replaced requests.post with controlled responses.",
+    "first_run": {
+      "metrics": [
+        "29.677 MPa",
+        "30.737 MPa",
+        "194.0 kg/m³"
+      ],
+      "warnings": []
+    },
+    "changed_input_before_rerun": {
+      "metrics_visible": 0,
+      "warnings": [
+        "The input values have changed. Please click Run to update the prediction."
+      ]
+    },
+    "after_second_run": {
+      "age_days": 7,
+      "metrics": [
+        "19.881 MPa",
+        "15.489 MPa",
+        "194.0 kg/m³"
+      ],
+      "warnings": []
+    },
+    "changed_mix_before_rerun": {
+      "metrics_visible": 0,
+      "warnings": [
+        "The input values have changed. Please click Run to update the prediction."
+      ]
+    },
+    "mode_switch": {
+      "metrics_visible": 0,
+      "mode": "Document QA"
+    },
+    "failure_messages": {
+      "finalized": {
+        "warning": "A previously completed review is available. The new generation did not replace it.",
+        "info": [
+          "For planning physical tests. No structural approval, compliance decision or carbon claim.",
+          "Click Read saved card below to inspect the stored record."
+        ],
+        "review_id_shown": true
+      },
+      "draft_saved": {
+        "warning": "A draft review was saved, but generation did not complete.",
+        "info": [
+          "For planning physical tests. No structural approval, compliance decision or carbon claim.",
+          "Click Read saved card below to inspect the stored record."
+        ],
+        "review_id_shown": true
+      },
+      "unknown": {
+        "warning": "The record status could not be verified.",
+        "info": [
+          "For planning physical tests. No structural approval, compliance decision or carbon claim.",
+          "Click Read saved card below to inspect the stored record."
+        ],
+        "review_id_shown": true
+      }
+    }
+  },
+  "live_after_rebuild": {
+    "method": "After docker compose up -d --build from the corrected submission source. The two rebuilt images were then pushed to Docker Hub with the user's explicit authorization; see dockerhub_publication.",
+    "api_health_http": 200,
+    "frontend_http": 200,
+    "predict_104_http": 200,
+    "predict_198_http": 200,
+    "boundary_compare_http": 200,
+    "boundary_compare": {
+      "reference": {
+        "mpa": 40.034,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "candidate": {
+        "mpa": 43.992,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "age_days": 28,
+      "candidate_minus_reference_mpa": 3.958,
+      "cement_reduction_kg_m3": -312.6,
+      "close_gap": true,
+      "review_note": "Small predicted difference. Prioritise paired testing before ranking.",
+      "limitation": "The comparison band is one training CV MAE. It is a project heuristic, not a tolerance or confidence interval. No certification, safety or emissions claim."
+    },
+    "default_compare": {
+      "reference": {
+        "mpa": 29.677,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "candidate": {
+        "mpa": 30.737,
+        "age_days": 28,
+        "version": "mixtrial-01",
+        "training_cv_mae": 3.95746,
+        "unseen_age": false,
+        "use": "Lab planning only. A combination inside the column bounds may still be unfamiliar."
+      },
+      "age_days": 28,
+      "candidate_minus_reference_mpa": 1.06,
+      "cement_reduction_kg_m3": 194.0,
+      "close_gap": true,
+      "review_note": "Small predicted difference. Prioritise paired testing before ranking.",
+      "limitation": "The comparison band is one training CV MAE. It is a project heuristic, not a tolerance or confidence interval. No certification, safety or emissions claim."
+    },
+    "live_agent": {
+      "request_id": "aeeee4dc-ac38-479a-8e04-091fda5da06e",
+      "first_http": 200,
+      "first_elapsed_s": 16.09,
+      "first_record_state": "finalized",
+      "first_tools_used": [
+        "predict_pair",
+        "find_evidence",
+        "save_review"
+      ],
+      "repeat_http": 200,
+      "repeat_elapsed_s": 20.13,
+      "repeat_record_state": "finalized",
+      "repeat_tools_used": [
+        "predict_pair",
+        "find_evidence",
+        "save_review"
+      ],
+      "stored_record_state": "finalized",
+      "stored_review_status": "Pending human review",
+      "same_answer_returned_on_repeat": true,
+      "stored_answer_matches_first": true,
+      "first_answer_excerpt": "The reference mixture is predicted to achieve 29.677 MPa at 28 days, and the candidate mixture is predicted to achieve 30.737 MPa at 28 days. The absolute difference of 1.06 MPa is smaller than the training cross-validation MAE of 3.957 MPa. This indicates that the predicted difference falls within the model uncertainty band, meaning the model cannot reliably distinguish the performance of the two mixtures. Because the close_gap flag is active, paired trials are recommended. FHWA guidance notes "
+    }
+  },
+  "dockerhub_publication": {
+    "status": "success",
+    "pushed_after_explicit_user_authorization": true,
+    "repositories": [
+      {
+        "image": "liuwenfei/mixtrial-backend:trial01",
+        "local_image_id": "sha256:060df08648e316bfaca11ae90439a4f1f55c3c495a394d6f942b35854fc3013c",
+        "remote_digest": "sha256:060df08648e316bfaca11ae90439a4f1f55c3c495a394d6f942b35854fc3013c",
+        "created": "2026-12-25T15:32:56.705424148Z",
+        "push_exit_code": 0
+      },
+      {
+        "image": "liuwenfei/mixtrial-frontend:trial01",
+        "local_image_id": "sha256:ac08b54b57b5ee03b92cc92e7ac106f2311f47f42a573134946633f1f3c050e2",
+        "remote_digest": "sha256:ac08b54b57b5ee03b92cc92e7ac106f2311f47f42a573134946633f1f3c050e2",
+        "created": "2026-12-25T15:32:56.24469188Z",
+        "push_exit_code": 0
+      }
+    ],
+    "remote_pull_verification": {
+      "backend": {
+        "digest": "sha256:060df08648e316bfaca11ae90439a4f1f55c3c495a394d6f942b35854fc3013c",
+        "status": "Image is up to date for liuwenfei/mixtrial-backend:trial01"
+      },
+      "frontend": {
+        "digest": "sha256:ac08b54b57b5ee03b92cc92e7ac106f2311f47f42a573134946633f1f3c050e2",
+        "status": "Image is up to date for liuwenfei/mixtrial-frontend:trial01"
+      }
+    },
+    "image_content_sha256": {
+      "backend": {
+        "predictor.py": "ae5c6482492c3cf35d318ea473f808ba7eb117adc4ccaab030ea17d50ff68012",
+        "common.py": "cc935979c5536c917366db917549003b9bdeffea0549e86a5d8a3d24dc89d9ab",
+        "agent.py": "1b03a7dfd8f6981b8c5890fd58571d8ed181cbf26031ad0bfbe69581500aa2a6",
+        "records.py": "9e5faaf0f6b422e116fb40325ac25cdb29736a10123bf5bc13074c8d39f3d7db"
+      },
+      "frontend": {
+        "app.py": "01e58c67c3cbc0629eaa7be08d8b1ec47310eee6be754e59f8d7463dfa82e363"
+      }
+    },
+    "image_files_match_submission_source": true,
+    "image_markers": {
+      "predictor_mpa_raw": true,
+      "common_raw_gap": true,
+      "agent_state_lookup": true,
+      "records_immutable_finalized": true,
+      "frontend_result_inputs": true,
+      "frontend_stale_warning": true,
+      "frontend_finished_record_message": true
+    },
+    "pull_command": "docker run --rm --pull always --entrypoint python <image> <inspection>"
+  }
+}

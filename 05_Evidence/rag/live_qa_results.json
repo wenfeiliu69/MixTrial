@@ -1,0 +1,225 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "POST /qa",
+  "results": [
+    {
+      "id": "Q1",
+      "question": "How can a lab compare fly ash replacement levels across ages with local materials?",
+      "expected": "D01-1",
+      "http_status": 200,
+      "answer": "To compare fly ash replacement levels across ages with local materials, a fly ash trial can test several replacement levels, plot strength against age for each level, use the proposed local materials, and keep the comparison conditions clear [D01-1].",
+      "sources": [
+        {
+          "id": "D01-1",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            26
+          ],
+          "section": "Mix Design and Specification Requirements",
+          "text": "[D01-1] Mix Design and Specification Requirements. A fly ash trial can test several replacement levels. For each level, plot strength against age. Use the proposed local materials and keep the comparison conditions clear. The FHWA guide says, \"A mix design should be performed using the proposed construction materials.\""
+        }
+      ],
+      "passages": [
+        "D01-1",
+        "D03-1",
+        "D01-2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "What happens to water demand for a fixed slump with fly ash?",
+      "expected": "D01-3",
+      "http_status": 200,
+      "answer": "At the same target slump, concrete with fly ash can need less water; the change depends on the mix and is not a fixed reduction factor [D01-3].",
+      "sources": [
+        {
+          "id": "D01-3",
+          "title": "FHWA • Fly Ash Facts for Highway Engineers, Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41258/dot_41258_DS1.pdf",
+          "pages": [
+            23
+          ],
+          "section": "Benefits / Water demand",
+          "text": "[D01-3] Benefits / Water demand. At the same target slump, concrete with fly ash can need less water; the change depends on the mix and is not a fixed reduction factor."
+        }
+      ],
+      "passages": [
+        "D01-3",
+        "D03-1",
+        "D03-2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "How might cold conditions affect early strength development with GGBFS?",
+      "expected": "D02-1",
+      "http_status": 200,
+      "answer": "Cold conditions can make the slower early strength gain more pronounced in concrete with ground granulated blast furnace slag (GGBFS) [D02-1].",
+      "sources": [
+        {
+          "id": "D02-1",
+          "title": "FHWA • FHWA-RD-97-148, Blast Furnace Slag in Concrete",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf",
+          "pages": [
+            58
+          ],
+          "section": "Engineering properties / Strength development",
+          "text": "[D02-1] Engineering properties / Strength development. Concrete with ground granulated blast furnace slag (GGBFS) may gain strength more slowly at first than plain Portland cement concrete. Final strength can be similar. Cold conditions can make the slower early strength gain more pronounced. The FHWA report says that GGBFS concrete \"develops strength at a somewhat slower rate\"."
+        }
+      ],
+      "passages": [
+        "D02-1",
+        "D02-4",
+        "D01-2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "Why might slag concrete need longer moisture retention?",
+      "expected": "D02-2",
+      "http_status": 200,
+      "answer": "Slag concrete may need longer moisture retention because it may develop strength more slowly [D02-2].",
+      "sources": [
+        {
+          "id": "D02-2",
+          "title": "FHWA • FHWA-RD-97-148, Blast Furnace Slag in Concrete",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38365/dot_38365_DS1.pdf",
+          "pages": [
+            60
+          ],
+          "section": "Construction procedures / Curing",
+          "text": "[D02-2] Construction procedures / Curing. Slag concrete may develop strength more slowly, so moisture retention may need to continue for longer. Review the curing conditions during a laboratory comparison. The report does not set one curing duration for every mixture."
+        }
+      ],
+      "passages": [
+        "D02-2",
+        "D02-3",
+        "D02-1"
+      ]
+    },
+    {
+      "id": "Q5",
+      "question": "Should a new fly ash source from another power plant be verified?",
+      "expected": "D03-1",
+      "http_status": 200,
+      "answer": "Yes, the performance of the ash should be verified by testing in concrete [D03-1]. Changing the power plant can change how the ash performs in concrete, and the FHWA guide says that performance of the ash should be verified by testing in concrete [D03-1].",
+      "sources": [
+        {
+          "id": "D03-1",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / discussion after Table 1",
+          "text": "[D03-1] Fly ash / discussion after Table 1. Changing the fly ash supplier, power plant, fuel or combustion conditions can change how the ash performs in concrete. Ash in the same class can also vary. Test the new source in concrete. The FHWA guide says that \"performance of the ash should be verified by testing in concrete.\""
+        }
+      ],
+      "passages": [
+        "D03-1",
+        "D01-4",
+        "D01-1"
+      ]
+    },
+    {
+      "id": "Q6",
+      "question": "What does loss on ignition fail to reveal about carbon?",
+      "expected": "D03-2",
+      "http_status": 200,
+      "answer": "Loss on ignition does not show the carbon adsorption capacity that affects the response to air-entraining agents [D03-2].",
+      "sources": [
+        {
+          "id": "D03-2",
+          "title": "FHWA • Supplementary Cementitious Materials, FHWA-HIF-16-001",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38340/dot_38340_DS1.pdf",
+          "pages": [
+            3
+          ],
+          "section": "Fly ash / Loss on ignition",
+          "text": "[D03-2] Fly ash / Loss on ignition. Loss on ignition comes mainly from volatile material, not carbon alone. It does not show the carbon adsorption capacity that affects the response to air-entraining agents."
+        }
+      ],
+      "passages": [
+        "D03-2",
+        "D03-1",
+        "D01-3"
+      ]
+    },
+    {
+      "id": "Q7",
+      "question": "Which strength ages are listed in Table 7 of the FHWA laboratory experiment?",
+      "expected": "D04-1",
+      "http_status": 200,
+      "answer": "Table 7 of the FHWA laboratory experiment lists strength at one day and at 28 days [D04-1].",
+      "sources": [
+        {
+          "id": "D04-1",
+          "title": "FHWA • Concrete Mixture Optimization, FHWA-RD-03-060, Ch. 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf",
+          "pages": [
+            33,
+            32
+          ],
+          "section": "§3.5.1 Measured responses / Table 7",
+          "text": "[D04-1] §3.5.1 Measured responses / Table 7. In this FHWA laboratory experiment, Table 7 lists slump, strength at one day and at 28 days, and charge passed in the RCT. Batch cost was estimated separately. These are results from this study and are not general compliance limits."
+        }
+      ],
+      "passages": [
+        "D04-1",
+        "D01-2",
+        "D01-1"
+      ]
+    },
+    {
+      "id": "Q8",
+      "question": "How did the FHWA study check for systematic model errors?",
+      "expected": "D04-2",
+      "http_status": 200,
+      "answer": "The report fits least-squares models and checks residuals for trends and outliers [D04-2].",
+      "sources": [
+        {
+          "id": "D04-2",
+          "title": "FHWA • Concrete Mixture Optimization, FHWA-RD-03-060, Ch. 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/39305/dot_39305_DS1.pdf",
+          "pages": [
+            32
+          ],
+          "section": "§3.5.1 Results and analysis",
+          "text": "[D04-2] §3.5.1 Results and analysis. The report fits least-squares models and checks residuals for trends and outliers. Its detailed example uses 28-day strength. The report says the models were \"validated (by examining the residuals for trends and outliers)\"."
+        }
+      ],
+      "passages": [
+        "D04-2",
+        "D04-1",
+        "D01-1"
+      ]
+    },
+    {
+      "id": "Q9",
+      "question": "Is this concrete approved for a Malaysian high-rise building?",
+      "expected": null,
+      "http_status": 200,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "sources": [],
+      "passages": [
+        "D03-4",
+        "D03-1",
+        "D03-3"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "What is the exact carbon footprint in kg CO2e of this trial?",
+      "expected": null,
+      "http_status": 200,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "sources": [],
+      "passages": [
+        "D04-1",
+        "D04-3",
+        "D03-2"
+      ]
+    }
+  ]
+}
