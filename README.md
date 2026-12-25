@@ -8,7 +8,7 @@ The tool is for laboratory test planning only. It does not approve a mix for con
 
 - 01_Data/raw/concrete.csv: original concrete strength data (1,030 rows, 9 numeric columns).
 - 01_Data/processed/concrete_clean.csv: cleaned data after removing 25 exact duplicates (1,005 rows).
-- 02_Documents/raw: four FHWA PDF files used as the document sources (the full project folder contains them; the lightweight ZIP omits only these large PDFs, as explained below).
+- 02_Documents/raw: four FHWA PDF files used as the document sources.
 - 02_Documents/knowledge_base: 15 short passages with IDs D01-1 to D04-3.
 - 02_Documents/sources.json, questions.json, questions_challenge.json: source details, ten main test questions and three harder test questions.
 - 03_Notebooks/MixTrial_Task2a_2b.ipynb: Task 2a and Task 2b notebook with outputs.
@@ -17,9 +17,9 @@ The tool is for laboratory test planning only. It does not approve a mix for con
 - compose.yaml: Docker Compose file for the six services.
 - .env.example: names of the environment variables needed by Compose.
 
-### What is inside the ZIP
+### Source repository
 
-`MixTrial.zip` is the lightweight source submission. It contains all application source code, both Dockerfiles, the Docker Compose file, dependency files, the saved model, the knowledge-base passages, data, notebook, numeric evidence and this README. To keep the upload small, it omits only the four large original PDFs in `02_Documents/raw`. The full project folder in the submission and the report retain those originals. After unzipping, the PDFs can be downloaded from the official URLs in `02_Documents/sources.json` by running `python .\02_Documents\fetch_sources.py` from the extracted `MixTrial` folder. They are not needed to build or run the application because the RAG service uses `02_Documents/knowledge_base/*.txt` and `sources.json`, which are included.
+The complete source code, including the four original PDFs, is available in the public GitHub repository: https://github.com/wenfeiliu69/MixTrial . The repository is public, so no GitHub account or access request is required to read it. It contains the full application source, both Dockerfiles, the Docker Compose file, dependency files, saved model, knowledge-base passages, datasets, notebook, numeric evidence and this README. The original FHWA PDFs are already included in `02_Documents/raw`; no download is needed.
 
 ## Data and model
 
