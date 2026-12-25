@@ -3,6 +3,7 @@
 import json
 import re
 import time
+from decimal import Decimal, InvalidOperation
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException
@@ -34,6 +35,43 @@ def drop_metric_citations(text):
             sentence = re.sub(r"\s*\[[^\]]+\]", "", sentence)
         cleaned.append(sentence)
     return " ".join(cleaned)
+
+
+MPA_VALUE = re.compile(r"(?<![\w.])(-?\d+(?:\.\d+)?)\s*(?:MPa|megapascals?)\b", re.I)
+CV_WRONG = re.compile(r"\bcoefficient\s+of\s+(?:variation|variance)\b", re.I)
+
+
+def _reported_as(number_text, truth):
+    """Whether a stated MPa value is a faithful rounding of an authoritative value."""
+    try:
+        value = Decimal(number_text)
+        exact = Decimal(str(truth))
+        places = max(0, -value.as_tuple().exponent)
+        return value == exact.quantize(Decimal(1).scaleb(-places))
+    except (InvalidOperation, ValueError):
+        return False
+
+
+def numeric_issues(answer, comparison, require_core=False):
+    """Check stated MPa values and model-metric wording against tool output."""
+    issues = []
+    claims = [(m.group(1), m.group(0)) for m in MPA_VALUE.finditer(answer)]
+    if comparison is not None:
+        values = {
+            "reference": comparison["reference"]["mpa"],
+            "candidate": comparison["candidate"]["mpa"],
+            "difference": comparison["candidate_minus_reference_mpa"],
+            "training CV MAE": comparison["candidate"]["training_cv_mae"],
+        }
+        if any(not any(_reported_as(number, truth) for truth in values.values()) for number, _ in claims):
+            issues.append("MPa value does not match the prediction tool output")
+        if require_core:
+            for label, truth in values.items():
+                if not any(_reported_as(number, truth) for number, _ in claims):
+                    issues.append(label + " value missing or inconsistent with the prediction tool")
+    if CV_WRONG.search(answer):
+        issues.append("CV is incorrectly defined as coefficient of variation; here CV means cross-validation")
+    return issues
 
 
 @app.get("/health")
@@ -86,6 +124,9 @@ def run(q: Request):
         cited = cited_ids(note)
         if not cited or not cited.issubset(state["evidence"]):
             return "Retrieve and cite actual evidence first."
+        metric_problems = numeric_issues(note, state["comparison"])
+        if metric_problems:
+            return "The note conflicts with the prediction tool output. Keep predictions and model metrics out of the note."
 
         if not state["saved_id"]:
             payload = dict(
@@ -108,6 +149,11 @@ def run(q: Request):
             "a recipe prescription or carbon savings. Use [D01-1] style citations for relevant claims. "
             "Cite only material or testing claims from the retrieved passages. Do not attach a document citation to a prediction, "
             "the close_gap flag or a model metric. If unsupported, say INSUFFICIENT EVIDENCE. Ask for missing data. "
+            "CV always means cross-validation in this application; MAE means mean absolute error. The training CV MAE "
+            "is an empirical warning threshold, not a confidence interval. In a mixture comparison, state the reference "
+            "prediction, candidate prediction, predicted difference and training CV MAE using the exact MPa values returned "
+            "by predict_pair. Do not invent other MPa values or swap the reference and candidate. Interpret a true close_gap "
+            "as a small predicted difference that warrants paired testing, not as proof that either mix is better. "
             "Save only when requested and allowed, using save_review after both tools. Only confirm storage after receiving an ID. "
             "Write the answer as short plain-text paragraphs without Markdown, headings, bullets, bold or italics. "
             "If you used find_evidence, cite at least one passage ID that the tool returned."
@@ -133,6 +179,10 @@ def run(q: Request):
             issues.append("prediction missing")
         if q.pair and not state["evidence"]:
             issues.append("evidence missing")
+        if q.pair and state["comparison"] is not None:
+            for item in numeric_issues(answer, state["comparison"], require_core=True):
+                if item not in issues:
+                    issues.append(item)
         if q.save and state["saved_id"] is None:
             issues.append("save not confirmed")
         if q.save and "save_review" not in used:

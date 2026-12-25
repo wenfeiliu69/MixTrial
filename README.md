@@ -42,7 +42,7 @@ Open 03_Notebooks/MixTrial_Task2a_2b.ipynb and select the Python 3.12 environmen
 
 In VS Code, open the project folder and choose .venv\Scripts\python.exe as the interpreter. Select the same environment as the notebook kernel. The notebook only needs the saved outputs for viewing, so a rerun is not necessary just to read it.
 
-The standalone copy in 02_Jupyter Notebook file also runs from its own folder. It finds the project folder at ../03_SourceCode/MixTrial and writes artifacts and evidence there.
+A standalone copy of this notebook may be placed in the submission's `02_Jupyter Notebook file` folder. That copy is not self-contained: to rerun it, extract/clone the complete GitHub repository so that the project is at `../03_SourceCode/MixTrial` relative to the standalone notebook, or simply open `03_Notebooks/MixTrial_Task2a_2b.ipynb` inside the extracted project. The saved outputs can be read without running the notebook; rerunning it writes artifacts and evidence into the project tree.
 
 ## Run the full application
 
@@ -109,11 +109,13 @@ The agent uses Haystack and Gemini. It has three tools:
 - find_evidence calls the RAG retrieval endpoint.
 - save_review saves a pending review card. It only runs when save is true, a pair and comparison are present, and the note cites passages that were actually retrieved.
 
-The saved record can be read again with GET /reviews/{id}. It keeps note and final_answer as separate fields, and note_sources and final_answer_sources as separate source lists. 05_Evidence/agent_check.json and frontend_check.json contain real runs of the agent from the Streamlit page and the API.
+The saved record can be read again with GET /reviews/{id}. It keeps note and final_answer as separate fields, and note_sources and final_answer_sources as separate source lists. 05_Evidence/agent_check.json contains API runs; frontend_check.json contains Streamlit AppTest runs against the running service.
+
+Before a comparison answer is accepted, the validator checks its stated MPa values against the prediction tool output. It requires the reference prediction, candidate prediction, difference and training CV MAE to be present as faithful reported values. A value that is not a rounded form of the tool output causes the attempt to be rejected. Explicit misdefinition of CV as coefficient of variation is also rejected. The save_review note may not contain a prediction value inconsistent with the tool; such a note is refused before a record is created. This is a numeric and terminology check, not proof that every sentence is semantically supported by its citations. 05_Evidence/numeric_validation_checks.json records controlled wrong-answer tests and a real Gemini run of the corrected image.
 
 When save_review stores the card, final_answer is not known yet. The record_state is draft_saved at that point. After the final answer and its sources are stored, record_state becomes finalized. The review status remains Pending human review. If generation fails after a card was saved, the error response includes the saved_id and the record_state read back from GET /reviews/{id}: finalized, draft_saved, or unknown when the lookup fails. A finalized record is immutable; repeating the same request returns the original validated answer and sources instead of overwriting them. A new alternative requires a new request_id.
 
-05_Evidence/agent_cases_check.json also shows requests that did not name any tool. A fly-ash question used only find_evidence. A comparison without saving used predict_pair and find_evidence. A comparison with save allowed used all three tools. A comparison request without a pair asked for the missing inputs. When saving was not allowed, no record was written. A request with save enabled but no pair returns HTTP 200 with a prompt to provide both the Reference Mix and the Candidate Mix, saved_id null and no database write. The response also lists every attempt, its tool calls and any validation issues, so retries are visible.
+05_Evidence/agent_cases_check.json also shows six controlled requests sent directly to the /agent API that did not name any tool. A fly-ash question used only find_evidence. A comparison without saving used predict_pair and find_evidence. A comparison with save allowed used all three tools. A comparison request without a pair asked for the missing inputs. When saving was not allowed, no record was written. A request with save enabled but no pair returns HTTP 200 with a prompt to provide both the Reference Mix and the Candidate Mix, saved_id null and no database write. The response also lists every attempt, its tool calls and any validation issues, so retries are visible. The Streamlit Agent path is covered separately by frontend_check.json: its AppTest configuration always sends the pair, and its saved run follows the prediction-and-evidence path.
 
 ## Sources and limits
 

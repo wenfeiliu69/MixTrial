@@ -1,0 +1,29 @@
+{
+  "recorded_local_time": "2026-12-26T04:15:23+08:00",
+  "backend": {
+    "image": "liuwenfei/mixtrial-backend:trial01",
+    "repository_url": "https://hub.docker.com/r/liuwenfei/mixtrial-backend",
+    "digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
+    "short_digest": "d026a7c220db",
+    "hub_last_updated_utc": "2026-12-25T20:14:55.009958Z",
+    "anonymous_api_http": 200,
+    "is_private": false,
+    "architecture": "amd64",
+    "source_agent_py_sha256": "4a302d02a78efa6f8118b4678a17b7fb7b862158b75c110b349ce67683aef86b",
+    "pull_by_digest_verified": true
+  },
+  "frontend": {
+    "image": "liuwenfei/mixtrial-frontend:trial01",
+    "repository_url": "https://hub.docker.com/r/liuwenfei/mixtrial-frontend",
+    "digest": "sha256:ac08b54b57b5ee03b92cc92e7ac106f2311f47f42a573134946633f1f3c050e2",
+    "short_digest": "ac08b54b57b5",
+    "hub_last_updated_utc": "2026-12-25T15:40:56.319648Z",
+    "anonymous_api_http": 200,
+    "is_private": false,
+    "architecture": "amd64",
+    "unchanged_in_final_revision": true
+  },
+  "backend_change": "Numeric_issues and CV wording checks added in 04_App/backend/agent.py; README and evidence updated; no frontend source change.",
+  "live_validation": "The real Gemini success and saved-record readback against this rebuilt backend are in numeric_validation_checks.json. A controlled wrong-number/wrong-CV response is rejected and is not stored as final_answer.",
+  "compose_pull_command": "docker compose up -d --pull always"
+}
