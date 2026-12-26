@@ -180,6 +180,50 @@
     "correct_answer": "HTTP 200, first attempt valid, finalized.",
     "faithful_rounding": "Accepted, e.g. 29.68, 30.74, 1.06 and 3.96 MPa with cross-validation meaning."
   },
-  "tested_backend_image_digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
-  "source_agent_py_sha256": "4a302d02a78efa6f8118b4678a17b7fb7b862158b75c110b349ce67683aef86b"
+  "tested_backend_image_digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
+  "source_agent_py_sha256": "4a302d02a78efa6f8118b4678a17b7fb7b862158b75c110b349ce67683aef86b",
+  "previous_numeric_validation_build_digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
+  "live_gemini_against_current_digest": {
+    "image_digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
+    "elapsed_seconds": 5.49,
+    "http": 200,
+    "tools_used": [
+      "predict_pair",
+      "find_evidence",
+      "save_review"
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "tools_called": [
+          "predict_pair",
+          "find_evidence",
+          "save_review"
+        ],
+        "valid": true,
+        "issues": []
+      }
+    ],
+    "successful_attempt": 1,
+    "saved_id": "5b5c9598-fb61-42b9-a093-859782aadaaf",
+    "record_state": "finalized",
+    "sources": [
+      {
+        "id": "D02-2",
+        "pages": [
+          60
+        ]
+      },
+      {
+        "id": "D03-3",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "answer": "The reference mixture is predicted to achieve 29.677 MPa at 28 days. The candidate mixture is predicted to achieve 30.737 MPa at 28 days. The predicted difference is 1.060 MPa. The training cross-validation MAE warning is 3.957 MPa. Because the predicted difference is smaller than the training cross-validation MAE warning, the close_gap flag is true, indicating a small predicted difference that warrants paired trial testing rather than proving either mix is superior. According to FHWA documentation, the reference cement chosen for a test can change the measured strength activity of slag cement and fly ash, so it is necessary to record which reference cement was used when comparing results [D03-3]. Furthermore, slag concrete may develop strength more slowly and moisture retention may need to continue for longer, so curing conditions should be reviewed during a laboratory comparison [D02-2]. For the laboratory trial plan, batch both mixtures under standard controlled conditions and prepare identical sets of cylindrical specimens for 28-day compression testing. Ensure uniform curing procedures are applied to account for supplementary cementitious materials [D02-2], and document the specific reference cement used [D03-3]. Review card saved with ID 5b5c9598-fb61-42b9-a093-859782aadaaf.",
+    "readback_http": 200,
+    "readback_record_state": "finalized",
+    "readback_answer_matches": true
+  }
 }

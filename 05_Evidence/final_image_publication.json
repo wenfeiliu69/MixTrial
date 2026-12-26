@@ -1,11 +1,11 @@
 {
-  "recorded_local_time": "2026-12-26T04:15:23+08:00",
+  "recorded_local_time": "2026-12-26T17:07:44+08:00",
   "backend": {
     "image": "liuwenfei/mixtrial-backend:trial01",
     "repository_url": "https://hub.docker.com/r/liuwenfei/mixtrial-backend",
-    "digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
-    "short_digest": "d026a7c220db",
-    "hub_last_updated_utc": "2026-12-25T20:14:55.009958Z",
+    "digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
+    "short_digest": "25c242010e9b",
+    "hub_last_updated_utc": "2026-12-26T09:06:22.148721Z",
     "anonymous_api_http": 200,
     "is_private": false,
     "architecture": "amd64",
@@ -23,7 +23,18 @@
     "architecture": "amd64",
     "unchanged_in_final_revision": true
   },
-  "backend_change": "Numeric_issues and CV wording checks added in 04_App/backend/agent.py; README and evidence updated; no frontend source change.",
-  "live_validation": "The real Gemini success and saved-record readback against this rebuilt backend are in numeric_validation_checks.json. A controlled wrong-number/wrong-CV response is rejected and is not stored as final_answer.",
-  "compose_pull_command": "docker compose up -d --pull always"
+  "backend_change": "04_App/backend/agent.py numeric/CV validation, followed by whitespace-only formatting in records.py (three import blank lines removed; AST unchanged). README and evidence updated; no frontend source change.",
+  "live_validation": "The real Gemini success and saved-record readback against the current rebuilt image are in numeric_validation_checks.json under live_gemini_against_current_digest. Prior real tests against the preceding numeric-validation build are retained in the same file. A controlled wrong-number/wrong-CV response is rejected and is not stored as final_answer.",
+  "compose_pull_command": "docker compose up -d --pull always",
+  "supersedes_backend_digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
+  "records_py_sha256": "59007b7cb984cf7a54926a71160cd278d649e39b09ac34f9b34a8ebaabe6672b",
+  "records_py_formatting_only": {
+    "before_lines": 102,
+    "after_lines": 99,
+    "bytes_before": 3198,
+    "bytes_after": 3195,
+    "removed": "three blank lines in the import header only",
+    "ast_identical_ignoring_positions": true,
+    "agent_py_unchanged": true
+  }
 }
