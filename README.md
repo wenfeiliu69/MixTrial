@@ -19,7 +19,7 @@ The tool is for laboratory test planning only. It does not approve a mix for con
 
 ### Source repository
 
-The complete source code, including the four original PDFs, is available in the public GitHub repository: https://github.com/wenfeiliu69/MixTrial . The repository is public, so no GitHub account or access request is required to read it. It contains the full application source, both Dockerfiles, the Docker Compose file, dependency files, saved model, knowledge-base passages, datasets, notebook, numeric evidence and this README. The original FHWA PDFs are already included in `02_Documents/raw`; no download is needed.
+The complete source code, including the four original PDFs, is available in the public GitHub repository: https://github.com/wenfeiliu69/MixTrial . The repository is public, so no GitHub account or access request is required to read it. It contains the full application source, both Dockerfiles, the Docker Compose file, dependency files, saved model, knowledge-base passages, datasets, notebook, numeric evidence and this README. The original FHWA PDFs are already included in 02_Documents/raw; no download is needed.
 
 ## Data and model
 
@@ -42,7 +42,7 @@ Open 03_Notebooks/MixTrial_Task2a_2b.ipynb and select the Python 3.12 environmen
 
 In VS Code, open the project folder and choose .venv\Scripts\python.exe as the interpreter. Select the same environment as the notebook kernel. The notebook only needs the saved outputs for viewing, so a rerun is not necessary just to read it.
 
-A standalone copy of this notebook may be placed in the submission's `02_Jupyter Notebook file` folder. That copy is not self-contained: to rerun it, extract/clone the complete GitHub repository so that the project is at `../03_SourceCode/MixTrial` relative to the standalone notebook, or simply open `03_Notebooks/MixTrial_Task2a_2b.ipynb` inside the extracted project. The saved outputs can be read without running the notebook; rerunning it writes artifacts and evidence into the project tree.
+A standalone copy of this notebook may be placed in the submission's 02_Jupyter Notebook file folder. That copy is not self-contained: to rerun it, extract/clone the complete GitHub repository so that the project is at ../03_SourceCode/MixTrial relative to the standalone notebook, or simply open 03_Notebooks/MixTrial_Task2a_2b.ipynb inside the extracted project. The saved outputs can be read without running the notebook; rerunning it writes artifacts and evidence into the project tree.
 
 ## Run the full application
 
@@ -57,7 +57,7 @@ docker compose up -d --build
 ```
 
 4. Open the Streamlit page at http://127.0.0.1:8501 or the FastAPI docs at http://127.0.0.1:8000/docs.
-5. To stop the app, run `docker compose down`. The saved review records stay in the records_data volume.
+5. To stop the app, run docker compose down. The saved review records stay in the records_data volume.
 
 The Compose file starts six services: model, records, rag, agent, api and frontend. The backend services share one backend image, and the frontend has its own image.
 
@@ -66,7 +66,7 @@ The public images are:
 - Backend: https://hub.docker.com/r/liuwenfei/mixtrial-backend (image liuwenfei/mixtrial-backend:trial01)
 - Frontend: https://hub.docker.com/r/liuwenfei/mixtrial-frontend (image liuwenfei/mixtrial-frontend:trial01)
 
-To pull the published images and start the app without building, use one command: `docker compose up -d --pull always`. To rebuild under your own Docker Hub account, set DOCKERHUB_USER in .env, run `docker compose build`, then `docker compose push`.
+To pull the published images and start the app without building, use one command: docker compose up -d --pull always. To rebuild under your own Docker Hub account, set DOCKERHUB_USER in .env, run docker compose build, then docker compose push.
 
 ## API
 
@@ -84,14 +84,33 @@ The gateway runs at http://127.0.0.1:8000.
 Example request for /predict:
 
 ```json
-{"cement":376.0,"slag":0.0,"ash":0.0,"water":214.6,"superplastic":0.0,"coarseagg":1003.5,"fineagg":762.4,"age":28}
+{
+  "cement": 376.0,
+  "slag": 0.0,
+  "ash": 0.0,
+  "water": 214.6,
+  "superplastic": 0.0,
+  "coarseagg": 1003.5,
+  "fineagg": 762.4,
+  "age": 28
+}
 ```
 
-Example response:
+Example response, shortened here by omitting the final use note:
 
 ```json
-{"mpa":29.677,"mpa_raw":29.676933333333388,"age_days":28,"version":"mixtrial-01","training_cv_mae":3.95746,"training_cv_mae_raw":3.957458641118677,"unseen_age":false,"use":"Lab planning only. A combination inside the column bounds may still be unfamiliar."}
+{
+  "mpa": 29.677,
+  "mpa_raw": 29.676933333333388,
+  "age_days": 28,
+  "version": "mixtrial-01",
+  "training_cv_mae": 3.95746,
+  "training_cv_mae_raw": 3.957458641118677,
+  "unseen_age": false
+}
 ```
+
+The use note omitted above reads: Lab planning only. A combination inside the column bounds may still be unfamiliar.
 
 ## RAG and agent
 
