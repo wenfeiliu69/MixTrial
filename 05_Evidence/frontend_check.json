@@ -1,55 +1,66 @@
 {
-  "method": "streamlit.testing.v1.AppTest against running Compose API",
-  "compare_only": {
-    "exceptions": 0,
-    "metrics": [
-      [
-        "Reference",
-        "29.677 MPa"
+  "recorded_local_time": "2026-12-26T22:35:54+08:00",
+  "method": "streamlit.testing.v1.AppTest on updated frontend source, compare and validation requests against final running Compose API; metric formatting for negative/zero signed gaps uses controlled responses.",
+  "frontend_image_digest": "sha256:464adc7ec1beabaa835e5d7bb138567dc31548afc3d7aa869cf0337a69eef61d",
+  "results": {
+    "agent_mode": {
+      "recipe_number_inputs": 15,
+      "request_field": 1,
+      "save_checkbox": 1
+    },
+    "compare_only_mode": {
+      "recipe_number_inputs": 15,
+      "request_field": 0,
+      "save_checkbox": 0
+    },
+    "compare_default": {
+      "metrics": [
+        [
+          "Reference",
+          "29.677 MPa"
+        ],
+        [
+          "Candidate",
+          "30.737 MPa"
+        ],
+        [
+          "Strength difference",
+          "+1.060 MPa"
+        ],
+        [
+          "Cement reduction",
+          "194.0 kg/m³"
+        ]
       ],
-      [
-        "Candidate",
-        "30.737 MPa"
+      "result_inputs_keys": [
+        "mode",
+        "pair"
       ],
-      [
-        "Cement reduction",
-        "194.0 kg/m³"
-      ]
-    ],
-    "errors": []
-  },
-  "agent_mode": {
-    "first_request_id": "96211ac9-cc6b-43db-8691-3ee82336ac03",
-    "second_click_same_request_id": "96211ac9-cc6b-43db-8691-3ee82336ac03",
-    "same_id_after_repeat_click": true,
-    "first_success": [
-      "Pending review · 96211ac9-cc6b-43db-8691-3ee82336ac03"
-    ],
-    "second_success": [
-      "Pending review · 96211ac9-cc6b-43db-8691-3ee82336ac03"
-    ],
-    "last_request_contains_request_id": false,
-    "exceptions": 0,
-    "saved_id": "96211ac9-cc6b-43db-8691-3ee82336ac03"
-  },
-  "mode_switch": {
-    "after_switch_to": "Document QA",
-    "old_result_displayed": false,
-    "result_cleared": true
-  },
-  "saved_record": {
-    "http": 200,
-    "status": "Pending human review",
-    "record_state": "finalized",
-    "has_final_answer": true,
-    "note_sources": [
-      "D01-1",
-      "D01-4",
-      "D03-1"
-    ],
-    "final_answer_sources": [
-      "D01-4",
-      "D03-1"
-    ]
+      "warnings": []
+    },
+    "visible_input_stale_protection": {
+      "metrics_visible": 0,
+      "warning": "The input values have changed. Please click Run to update the prediction."
+    },
+    "reference_cement_outside_range": {
+      "error": "Reference · Cement is 600 kg/m³. The training range is 102–540 kg/m³.",
+      "metrics_visible": 0
+    },
+    "candidate_cement_outside_range": {
+      "error": "Candidate · Cement is 600 kg/m³. The training range is 102–540 kg/m³."
+    },
+    "candidate_water_outside_range": {
+      "error": "Candidate · Water is 300 kg/m³. The training range is 121.8–247 kg/m³."
+    },
+    "document_qa_mode": {
+      "recipe_number_inputs": 0,
+      "request_field": 1,
+      "save_checkbox": 0,
+      "request": "Why should the lab check a new fly ash source?"
+    },
+    "signed_difference_display": {
+      "negative": "-1.060 MPa",
+      "zero": "+0.000 MPa"
+    }
   }
 }

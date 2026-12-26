@@ -23,7 +23,8 @@ if st.session_state.get("last_mode") != mode:
     st.session_state["last_mode"] = mode
     st.session_state.pop("result", None)
 
-day = st.number_input("Common test age in days", 1, 365, 28, step=1)
+if mode != "Document QA":
+    day = st.number_input("Common test age in days", 1, 365, 28, step=1)
 
 labels = {
     "cement": "Cement",
@@ -34,6 +35,59 @@ labels = {
     "coarseagg": "Coarse aggregate",
     "fineagg": "Fine aggregate",
 }
+field_labels = dict(labels, age="Age")
+
+
+def shown_number(value):
+    return format(float(value), "g")
+
+
+def get_model_info():
+    cached = st.session_state.get("model_info")
+    if isinstance(cached, dict) and cached.get("minimum") and cached.get("maximum"):
+        return cached
+    try:
+        response = requests.get(api + "/model-info", timeout=10)
+        if response.ok:
+            info = response.json()
+            if isinstance(info, dict) and info.get("minimum") and info.get("maximum"):
+                st.session_state["model_info"] = info
+                return info
+    except (requests.RequestException, ValueError):
+        pass
+    return None
+
+
+def outside_range_messages(detail, submitted):
+    """Turn the backend's outside_training_range fields into specific UI text."""
+    if not isinstance(detail, dict) or not isinstance(detail.get("outside_training_range"), list):
+        return []
+    pair = submitted.get("pair", submitted) if isinstance(submitted, dict) else None
+    info = get_model_info() if isinstance(pair, dict) else None
+    if not info:
+        return []
+    messages = []
+    for role in ("reference", "candidate"):
+        mix = pair.get(role)
+        if not isinstance(mix, dict):
+            continue
+        for name in detail["outside_training_range"]:
+            if name not in field_labels or name not in mix:
+                continue
+            try:
+                value = float(mix[name])
+                low = float(info["minimum"][name])
+                high = float(info["maximum"][name])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if low <= value <= high:
+                continue
+            unit = "days" if name == "age" else "kg/m³"
+            messages.append(
+                f"{role.title()} · {field_labels[name]} is {shown_number(value)} {unit}. "
+                f"The training range is {shown_number(low)}–{shown_number(high)} {unit}."
+            )
+    return messages
 
 
 def mix_form(role):
@@ -63,19 +117,24 @@ default_question = (
     "Compare these mixes for trial planning. Explain why ash and slag need physical checks with source IDs. "
     "If saving is enabled, save a review card."
 )
-if mode != "Agent":
+if mode == "Document QA":
     default_question = "Why should the lab check a new fly ash source?"
 
-question = st.text_area("Request in English", default_question, key=mode)
+question = None
+if mode in ("Agent", "Document QA"):
+    question = st.text_area("Request in English", default_question, key=mode)
 save = False
 if mode == "Agent":
     save = st.checkbox("I request a saved review card if the comparison has supporting evidence.")
 
-current_input = {"mode": mode, "question": question}
+current_input = {"mode": mode}
 if mode != "Document QA":
     current_input["pair"] = pair
 if mode == "Agent":
+    current_input["question"] = question
     current_input["save"] = save
+elif mode == "Document QA":
+    current_input["question"] = question
 
 if st.button("Run", type="primary"):
     if mode == "Agent":
@@ -115,7 +174,12 @@ if st.button("Run", type="primary"):
                     st.write("Review ID:", detail["saved_id"])
                     st.info("Click Read saved card below to inspect the stored record.")
                 else:
-                    st.error(f"HTTP {response.status_code}. Check the inputs, key and service logs. No write confirmed.")
+                    messages = outside_range_messages(detail, data)
+                    if messages:
+                        for message in messages:
+                            st.error(message)
+                    else:
+                        st.error(f"HTTP {response.status_code}. Check the inputs, key and service logs. No write confirmed.")
     except requests.RequestException:
         st.error("The service did not respond. Check the record before retrying.")
 
@@ -128,10 +192,14 @@ if "result" in st.session_state:
             st.write(obj["answer"])
         result_data = obj.get("prediction") or obj
         if "reference" in result_data:
-            a, b, c = st.columns(3)
+            a, b, c, d = st.columns(4)
             a.metric("Reference", str(result_data["reference"]["mpa"]) + " MPa")
             b.metric("Candidate", str(result_data["candidate"]["mpa"]) + " MPa")
-            c.metric("Cement reduction", str(result_data["cement_reduction_kg_m3"]) + " kg/m³")
+            difference = float(result_data["candidate_minus_reference_mpa"])
+            if difference == 0:
+                difference = 0.0
+            c.metric("Strength difference", f"{difference:+.3f} MPa")
+            d.metric("Cement reduction", str(result_data["cement_reduction_kg_m3"]) + " kg/m³")
             st.write(result_data["review_note"])
         for source in obj.get("sources", []):
             label = source["id"] + " · " + source["title"]

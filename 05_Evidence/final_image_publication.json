@@ -1,40 +1,40 @@
 {
-  "recorded_local_time": "2026-12-26T17:07:44+08:00",
+  "recorded_local_time": "2026-12-26T22:36:05+08:00",
   "backend": {
     "image": "liuwenfei/mixtrial-backend:trial01",
     "repository_url": "https://hub.docker.com/r/liuwenfei/mixtrial-backend",
-    "digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
-    "short_digest": "25c242010e9b",
-    "hub_last_updated_utc": "2026-12-26T09:06:22.148721Z",
+    "digest": "sha256:027b8a8599bfe0097e7cb4c6be8d4b967999c68d1fa56228073c21333ea01417",
+    "short_digest": "027b8a8599bf",
+    "hub_last_updated_utc": "2026-12-26T14:33:12.317583Z",
     "anonymous_api_http": 200,
     "is_private": false,
     "architecture": "amd64",
-    "source_agent_py_sha256": "4a302d02a78efa6f8118b4678a17b7fb7b862158b75c110b349ce67683aef86b",
-    "pull_by_digest_verified": true
+    "pull_by_digest_verified": true,
+    "source_hashes": {
+      "04_App/backend/agent.py": "ea3912cd704970720260965228cdb9f74eea4bb0e4d2fa7317cd5b6ebbc04680",
+      "04_App/backend/records.py": "59007b7cb984cf7a54926a71160cd278d649e39b09ac34f9b34a8ebaabe6672b"
+    }
   },
   "frontend": {
     "image": "liuwenfei/mixtrial-frontend:trial01",
     "repository_url": "https://hub.docker.com/r/liuwenfei/mixtrial-frontend",
-    "digest": "sha256:ac08b54b57b5ee03b92cc92e7ac106f2311f47f42a573134946633f1f3c050e2",
-    "short_digest": "ac08b54b57b5",
-    "hub_last_updated_utc": "2026-12-25T15:40:56.319648Z",
+    "digest": "sha256:464adc7ec1beabaa835e5d7bb138567dc31548afc3d7aa869cf0337a69eef61d",
+    "short_digest": "464adc7ec1be",
+    "hub_last_updated_utc": "2026-12-26T14:33:20.288095Z",
     "anonymous_api_http": 200,
     "is_private": false,
     "architecture": "amd64",
-    "unchanged_in_final_revision": true
+    "pull_by_digest_verified": true,
+    "source_hash": {
+      "04_App/frontend/app.py": "0779c24caeea0e20bf187a67d901236c124bbcc090645f183df33befb5eb7fa3"
+    }
   },
-  "backend_change": "04_App/backend/agent.py numeric/CV validation, followed by whitespace-only formatting in records.py (three import blank lines removed; AST unchanged). README and evidence updated; no frontend source change.",
-  "live_validation": "The real Gemini success and saved-record readback against the current rebuilt image are in numeric_validation_checks.json under live_gemini_against_current_digest. Prior real tests against the preceding numeric-validation build are retained in the same file. A controlled wrong-number/wrong-CV response is rejected and is not stored as final_answer.",
-  "compose_pull_command": "docker compose up -d --pull always",
-  "supersedes_backend_digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
-  "records_py_sha256": "59007b7cb984cf7a54926a71160cd278d649e39b09ac34f9b34a8ebaabe6672b",
-  "records_py_formatting_only": {
-    "before_lines": 102,
-    "after_lines": 99,
-    "bytes_before": 3198,
-    "bytes_after": 3195,
-    "removed": "three blank lines in the import header only",
-    "ast_identical_ignoring_positions": true,
-    "agent_py_unchanged": true
-  }
+  "supersedes": {
+    "backend_digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
+    "frontend_digest": "sha256:ac08b54b57b5ee03b92cc92e7ac106f2311f47f42a573134946633f1f3c050e2"
+  },
+  "backend_change": "Role-specific MPa validation: each strength is checked against its labelled mixture, difference is signed candidate minus reference, training CV MAE is checked separately, equal predictions require both roles, and save_review notes use the same rules. Explicit four-line output format added to the prompt.",
+  "frontend_change": "Mode-specific controls: Compare only hides the question and save option, Document QA hides mixture and age inputs, Agent shows all. Out-of-range responses name the role, material, value and training range. Results show the signed strength difference from candidate_minus_reference_mpa.",
+  "live_validation": "Real Gemini positive, negative, equal and saved runs are in numeric_validation_checks.json. Frontend AppTest results are in frontend_check.json.",
+  "compose_pull_command": "docker compose up -d --pull always"
 }

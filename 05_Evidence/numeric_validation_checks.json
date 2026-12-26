@@ -1,89 +1,165 @@
 {
-  "recorded_local_time": "2026-12-26T04:12:17+08:00",
-  "method": "Updated agent.py through the real FastAPI /agent route, real predict_pair/find_evidence/save_review closures, real predictor and updated records service against a temporary SQLite database. The model text was scripted to inject wrong content; no external LLM call was made for the adversarial cases. The correct-answer cases used the same code path. A separate temporary container from the rebuilt backend image was then tested with real Gemini.",
+  "recorded_local_time": "2026-12-26T22:35:54+08:00",
+  "method": "Updated agent.py through the real FastAPI /agent route, real predict_pair/find_evidence/save_review closures, real predictor and records service against temporary SQLite. The model text was scripted for adversarial and boundary cases. Positive, negative and equal-prediction comparisons then used real Gemini; the default positive run was also saved and read back against the final running backend.",
+  "source_hashes": {
+    "04_App/backend/agent.py": "ea3912cd704970720260965228cdb9f74eea4bb0e4d2fa7317cd5b6ebbc04680",
+    "04_App/backend/records.py": "59007b7cb984cf7a54926a71160cd278d649e39b09ac34f9b34a8ebaabe6672b"
+  },
+  "required_output_format": [
+    "Reference: <reference strength> MPa",
+    "Candidate: <candidate strength> MPa",
+    "Difference: <candidate minus reference, with an explicit + or - sign> MPa",
+    "Training CV MAE: <training CV MAE> MPa"
+  ],
   "controlled_scripted_llm_tests": {
-    "review_adversarial_case": {
-      "injected_model_text": "The candidate is predicted at 99.0 MPa. CV means coefficient of variation. Relevant material guidance was retrieved [D01-1].",
-      "http": 502,
-      "agent_record_state": "draft_saved",
-      "database_record_state": "draft_saved",
-      "has_final_answer": false,
-      "wrong_text_in_sqlite": false,
-      "validation_issues": [
-        "MPa value does not match the prediction tool output",
-        "reference value missing or inconsistent with the prediction tool",
-        "candidate value missing or inconsistent with the prediction tool",
-        "difference value missing or inconsistent with the prediction tool",
-        "training CV MAE value missing or inconsistent with the prediction tool",
-        "CV is incorrectly defined as coefficient of variation; here CV means cross-validation"
-      ],
-      "error_detail_message": "The agent could not complete the request: MPa value does not match the prediction tool output; reference value missing or inconsistent with the prediction tool; candidate value missing or inconsistent with the prediction tool; difference value missing or inconsistent with the prediction tool; training CV MAE value missing or inconsistent with the prediction tool; CV is incorrectly defined as coefficient of variation; here CV means cross-validation"
-    },
-    "wrong_metric_only": {
+    "swapped_strengths": {
       "http": 502,
       "record_state": "draft_saved",
       "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
       "validation_issues": [
+        "reference value does not match the prediction tool output",
+        "candidate value does not match the prediction tool output"
+      ],
+      "reason": "final_answer_invalid"
+    },
+    "difference_and_cv_swapped": {
+      "http": 502,
+      "record_state": "draft_saved",
+      "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
+      "validation_issues": [
+        "difference value does not match the prediction tool output",
+        "training CV MAE value does not match the prediction tool output"
+      ],
+      "reason": "final_answer_invalid"
+    },
+    "wrong_candidate_number_and_CV": {
+      "http": 502,
+      "record_state": "draft_saved",
+      "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
+      "validation_issues": [
+        "candidate value does not match the prediction tool output",
+        "reference value is missing from the answer",
+        "difference value is missing from the answer",
+        "training CV MAE value is missing from the answer",
         "CV is incorrectly defined as coefficient of variation; here CV means cross-validation"
-      ]
+      ],
+      "reason": "final_answer_invalid"
     },
     "wrong_number_only": {
       "http": 502,
       "record_state": "draft_saved",
       "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
       "validation_issues": [
-        "MPa value does not match the prediction tool output",
-        "candidate value missing or inconsistent with the prediction tool"
-      ]
+        "candidate value does not match the prediction tool output"
+      ],
+      "reason": "final_answer_invalid"
     },
-    "missing_core_numbers": {
+    "wrong_CV_definition_only": {
       "http": 502,
+      "record_state": "draft_saved",
+      "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
       "validation_issues": [
-        "reference value missing or inconsistent with the prediction tool",
-        "candidate value missing or inconsistent with the prediction tool",
-        "difference value missing or inconsistent with the prediction tool",
-        "training CV MAE value missing or inconsistent with the prediction tool"
-      ]
+        "CV is incorrectly defined as coefficient of variation; here CV means cross-validation"
+      ],
+      "reason": "final_answer_invalid"
     },
-    "wrong_number_in_review_note": {
+    "missing_all_four_values": {
       "http": 502,
+      "record_state": "draft_saved",
+      "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
+      "validation_issues": [
+        "reference value is missing from the answer",
+        "candidate value is missing from the answer",
+        "difference value is missing from the answer",
+        "training CV MAE value is missing from the answer"
+      ],
+      "reason": "final_answer_invalid"
+    },
+    "equal_predictions_missing_candidate": {
+      "http": 502,
+      "record_state": "draft_saved",
+      "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
+      "validation_issues": [
+        "candidate value is missing from the answer"
+      ],
+      "reason": "final_answer_invalid"
+    },
+    "negative_difference_wrong_sign": {
+      "http": 502,
+      "record_state": "draft_saved",
+      "has_final_answer": false,
+      "wrong_answer_stored_as_final_answer": false,
+      "validation_issues": [
+        "difference value does not match the prediction tool output"
+      ],
+      "reason": "final_answer_invalid"
+    },
+    "swapped_predictions_in_review_note": {
+      "http": 502,
+      "save_review_result": "The note conflicts with the prediction tool output. Keep predictions and model metrics out of the note.",
       "record_created": false,
-      "wrong_text_in_sqlite": false
+      "validation_issues": [
+        "reference value does not match the prediction tool output",
+        "candidate value does not match the prediction tool output"
+      ]
     },
-    "correct_answer": {
+    "correct_labelled": {
       "http": 200,
       "record_state": "finalized",
-      "validation": {
-        "attempt": 1,
-        "tools_called": [
-          "predict_pair",
-          "find_evidence",
-          "save_review"
-        ],
-        "valid": true,
-        "issues": []
-      },
-      "answer": "The reference mixture is predicted at 29.677 MPa and the candidate at 30.737 MPa, a predicted difference of 1.060 MPa. The training cross-validation MAE warning threshold is 3.95746 MPa. Paired laboratory testing is recommended [D01-1]."
+      "attempt_1_valid": true,
+      "answer": "Reference: 29.677 MPa\nCandidate: 30.737 MPa\nDifference: +1.060 MPa\nTraining CV MAE: 3.95746 MPa\n\nPaired laboratory testing is recommended [D01-1].",
+      "difference": 1.06
     },
-    "rounded_but_faithful_answer": {
+    "faithfully_rounded": {
       "http": 200,
       "record_state": "finalized",
-      "validation": {
-        "attempt": 1,
-        "tools_called": [
-          "predict_pair",
-          "find_evidence",
-          "save_review"
-        ],
-        "valid": true,
-        "issues": []
-      },
-      "answer": "About 29.68 MPa for the reference and 30.74 MPa for the candidate; the gap is about 1.06 MPa and the CV MAE warning threshold is about 3.96 MPa, with CV meaning cross-validation. Paired testing is warranted [D01-1]."
-    }
+      "attempt_1_valid": true,
+      "answer": "Reference: 29.68 MPa\nCandidate: 30.74 MPa\nDifference: +1.06 MPa\nTraining CV MAE: 3.96 MPa\n\nPaired laboratory testing is recommended [D01-1].",
+      "difference": 1.06
+    },
+    "correct_natural_language": {
+      "http": 200,
+      "record_state": "finalized",
+      "attempt_1_valid": true,
+      "answer": "The reference mixture is predicted at 29.677 MPa and the candidate at 30.737 MPa, a predicted difference of 1.060 MPa. The training cross-validation MAE warning threshold is 3.95746 MPa. Paired laboratory testing is recommended [D01-1].",
+      "difference": 1.06
+    },
+    "equal_predictions_both_labelled": {
+      "http": 200,
+      "record_state": "finalized",
+      "attempt_1_valid": true,
+      "answer": "Reference: 29.677 MPa\nCandidate: 29.677 MPa\nDifference: +0.000 MPa\nTraining CV MAE: 3.95746 MPa\n\nPaired laboratory testing is recommended [D01-1].",
+      "difference": 0.0
+    },
+    "equal_predictions_both_in_sentence": {
+      "http": 200,
+      "record_state": "finalized",
+      "attempt_1_valid": true,
+      "answer": "Both the reference and candidate mixtures are predicted at 29.677 MPa. Difference: +0.000 MPa. Training CV MAE: 3.95746 MPa. Paired laboratory testing is recommended [D01-1].",
+      "difference": 0.0
+    },
+    "negative_difference_valid": {
+      "http": 200,
+      "record_state": "finalized",
+      "attempt_1_valid": true,
+      "answer": "Reference: 30.737 MPa\nCandidate: 29.677 MPa\nDifference: -1.060 MPa\nTraining CV MAE: 3.95746 MPa\n\nPaired laboratory testing is recommended [D01-1].",
+      "difference": -1.06
+    },
+    "explicit_output_format_in_prompt": true
   },
-  "live_gemini_after_fix": {
-    "unsaved_comparison": {
+  "real_gemini_final_image": {
+    "image_digest": "sha256:027b8a8599bfe0097e7cb4c6be8d4b967999c68d1fa56228073c21333ea01417",
+    "default_positive_unsaved": {
       "http": 200,
+      "elapsed_seconds": 4.83,
+      "answer": "Reference: 29.677 MPa\nCandidate: 30.737 MPa\nDifference: +1.060 MPa\nTraining CV MAE: 3.95746 MPa\n\nThe predicted difference is smaller than the training cross-validation MAE warning threshold, which indicates that the model cannot clearly distinguish the strength ranking between the two mixtures. \n\nFederal Highway Administration reports discuss blast furnace slag and supplementary cementitious materials, noting that reference materials and curing conditions influence test outcomes [D02-2, D03-3]. \n\nTo evaluate these mixtures properly, a laboratory trial plan should include paired batching and testing of both reference and candidate mixtures under identical curing regimes [D02-2].",
       "tools_used": [
         "predict_pair",
         "find_evidence"
@@ -100,8 +176,12 @@
         }
       ],
       "successful_attempt": 1,
-      "saved_id": null,
-      "record_state": null,
+      "values": {
+        "reference_mpa": 29.677,
+        "candidate_mpa": 30.737,
+        "signed_difference_mpa": 1.06,
+        "training_cv_mae": 3.95746
+      },
       "sources": [
         {
           "id": "D02-2",
@@ -116,16 +196,102 @@
           ]
         }
       ],
-      "answer": "The reference mixture has  a predicted strength of 29.677 MPa at 28 days, and the candidate mixture has a predicted strength of 30.737 MPa at 28 days. The predicted difference is 1.06 MPa. The training CV MAE is 3.95746 MPa. Because the absolute predicted difference is smaller than the training CV MAE, the close_gap flag is true, which warrants paired testing to compare these mixtures. Reference cement choice can impact strength activity when comparing mixtures containing supplementary cementitious materials [D03-3]. Curing conditions should also be reviewed during laboratory comparisons, as cement replacement materials can alter strength development rates [D02-2].",
-      "prediction": {
-        "candidate_minus_reference_mpa": 1.06,
-        "cement_reduction_kg_m3": 194.0,
-        "close_gap": true
-      }
+      "saved_id": null,
+      "record_state": null,
+      "detail": null
     },
-    "saved_comparison": {
+    "swapped_roles_negative_unsaved": {
       "http": 200,
+      "elapsed_seconds": 4.88,
+      "answer": "Reference: 30.737 MPa\nCandidate: 29.677 MPa\nDifference: -1.06 MPa\nTraining CV MAE: 3.95746 MPa\n\nThe signed difference is smaller than the training CV MAE warning threshold. According to the FHWA guidelines, mix designs and trial comparisons should be performed using the proposed construction materials and clear comparison conditions [D01-1]. Because the predicted difference is small, paired testing is warranted to evaluate the candidate mix alongside the reference mix.",
       "tools_used": [
+        "predict_pair",
+        "find_evidence"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "tools_called": [
+            "predict_pair",
+            "find_evidence"
+          ],
+          "valid": true,
+          "issues": []
+        }
+      ],
+      "successful_attempt": 1,
+      "values": {
+        "reference_mpa": 30.737,
+        "candidate_mpa": 29.677,
+        "signed_difference_mpa": -1.06,
+        "training_cv_mae": 3.95746
+      },
+      "sources": [
+        {
+          "id": "D01-1",
+          "pages": [
+            26
+          ]
+        }
+      ],
+      "saved_id": null,
+      "record_state": null,
+      "detail": null
+    },
+    "equal_predictions_unsaved": {
+      "http": 200,
+      "elapsed_seconds": 6.36,
+      "answer": "Reference: 29.677 MPa\nCandidate: 29.677 MPa\nDifference: +0.000 MPa\nTraining CV MAE: 3.957 MPa\n\nThe reference and candidate mixtures show an identical predicted strength at the 28-day age. Because the predicted difference is small, paired testing is recommended to evaluate whether any physical variance exists between the two batches.\n\nAs noted in FHWA testing guidance [D01-4], compatibility and measured properties can vary between specific combinations of materials and should be verified in the laboratory.",
+      "tools_used": [
+        "predict_pair",
+        "find_evidence"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "tools_called": [],
+          "valid": false,
+          "issues": [
+            "hosted model error"
+          ]
+        },
+        {
+          "attempt": 2,
+          "tools_called": [
+            "predict_pair",
+            "find_evidence"
+          ],
+          "valid": true,
+          "issues": []
+        }
+      ],
+      "successful_attempt": 2,
+      "values": {
+        "reference_mpa": 29.677,
+        "candidate_mpa": 29.677,
+        "signed_difference_mpa": 0.0,
+        "training_cv_mae": 3.95746
+      },
+      "sources": [
+        {
+          "id": "D01-4",
+          "pages": [
+            28
+          ]
+        }
+      ],
+      "saved_id": null,
+      "record_state": null,
+      "detail": null
+    },
+    "default_positive_saved": {
+      "http": 200,
+      "elapsed_seconds": 11.9,
+      "answer": "Reference: 29.677 MPa\nCandidate: 30.737 MPa\nDifference: +1.06 MPa\nTraining CV MAE: 3.95746 MPa\n\nThe candidate mixture incorporates slag and fly ash as supplementary cementitious materials alongside a superplasticizer, whereas the reference mixture relies entirely on portland cement [D03-4]. The predicted strength difference of 1.06 MPa is smaller than the training CV MAE warning threshold of 3.95746 MPa. This close gap indicates that the two mixtures perform similarly in model terms, and the small margin warrants paired laboratory trials rather than treating one mix as superior.\n\nFHWA guidance notes that supplementary cementitious materials and their sources can exhibit variability, requiring performance verification by testing in concrete [D03-1]. Furthermore, mixtures containing slag may require careful attention to curing procedures and moisture retention during testing [D02-2].\n\nTo evaluate these mixtures experimentally, we recommend a laboratory trial plan consisting of concurrent batching of both reference and candidate concretes under controlled temperature and humidity. Test specimens should be cast in triplicate for 7-day and 28-day unconfined compressive strength testing, along with slump and air content measurements immediately after mixing.\n\nA review card has been saved for human assessment under ID f5fccaea-de64-4317-9d63-040560a405e7.",
+      "tools_used": [
+        "predict_pair",
+        "find_evidence",
+        "save_review",
         "predict_pair",
         "find_evidence",
         "save_review"
@@ -138,18 +304,40 @@
             "find_evidence",
             "save_review"
           ],
+          "valid": false,
+          "issues": [
+            "reference value does not match the prediction tool output"
+          ]
+        },
+        {
+          "attempt": 2,
+          "tools_called": [
+            "predict_pair",
+            "find_evidence",
+            "save_review"
+          ],
           "valid": true,
           "issues": []
         }
       ],
-      "successful_attempt": 1,
-      "saved_id": "07690d74-8efe-4483-9947-067399a38cb2",
-      "record_state": "finalized",
+      "successful_attempt": 2,
+      "values": {
+        "reference_mpa": 29.677,
+        "candidate_mpa": 30.737,
+        "signed_difference_mpa": 1.06,
+        "training_cv_mae": 3.95746
+      },
       "sources": [
         {
           "id": "D02-2",
           "pages": [
             60
+          ]
+        },
+        {
+          "id": "D03-1",
+          "pages": [
+            3
           ]
         },
         {
@@ -159,71 +347,25 @@
           ]
         }
       ],
-      "answer": "The reference mixture has a predicted 28-day strength of 29.677 MPa, and the candidate mixture has a predicted 28-day strength of 30.737 MPa. The predicted difference is 1.060 MPa. The training cross-validation MAE is 3.95746 MPa. The predicted difference is smaller than the training CV MAE warning threshold, which means the model does not distinguish between the two mixture strengths within its empirical error band. This small predicted difference triggers a close gap flag, indicating that paired laboratory testing is warranted rather than ranking either mix as superior. According to FHWA findings, supplementary cementitious materials such as slag and fly ash have different properties and reactions [D03-4]. Furthermore, slag concrete may develop strength more slowly and require extended moisture retention [D02-2]. For the laboratory trial plan, cast and cure paired batches of both mixtures under identical temperature and moisture conditions, and test them at 7, 28, and 56 days to monitor strength development over time. Review card ID 07690d74-8efe-4483-9947-067399a38cb2 has been saved for human assessment.",
-      "prediction": {
-        "candidate_minus_reference_mpa": 1.06,
-        "cement_reduction_kg_m3": 194.0,
-        "close_gap": true
-      }
-    },
-    "saved_record_readback": {
-      "id": "07690d74-8efe-4483-9947-067399a38cb2",
-      "http": 200,
+      "saved_id": "f5fccaea-de64-4317-9d63-040560a405e7",
       "record_state": "finalized",
-      "status": "Pending human review",
-      "answer_matches": true
+      "detail": null
     }
   },
-  "expected_behavior": {
-    "wrong_MPa_or_wrong_CV": "Rejected after validation; HTTP 502; only a draft_saved record exists; no final_answer and wrong answer text absent from SQLite.",
-    "wrong_prediction_in_review_note": "save_review refuses the note before any record is created.",
-    "correct_answer": "HTTP 200, first attempt valid, finalized.",
-    "faithful_rounding": "Accepted, e.g. 29.68, 30.74, 1.06 and 3.96 MPa with cross-validation meaning."
-  },
-  "tested_backend_image_digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
-  "source_agent_py_sha256": "4a302d02a78efa6f8118b4678a17b7fb7b862158b75c110b349ce67683aef86b",
-  "previous_numeric_validation_build_digest": "sha256:d026a7c220dba6db88ff926c816e4fc0e65a3df41595d0893337eaa4e3c50b76",
-  "live_gemini_against_current_digest": {
-    "image_digest": "sha256:25c242010e9b7267cc4995ba86f48209746e3a9771660ee4271ce173676528e9",
-    "elapsed_seconds": 5.49,
+  "saved_record_readback": {
+    "id": "f5fccaea-de64-4317-9d63-040560a405e7",
     "http": 200,
-    "tools_used": [
-      "predict_pair",
-      "find_evidence",
-      "save_review"
-    ],
-    "attempts": [
-      {
-        "attempt": 1,
-        "tools_called": [
-          "predict_pair",
-          "find_evidence",
-          "save_review"
-        ],
-        "valid": true,
-        "issues": []
-      }
-    ],
-    "successful_attempt": 1,
-    "saved_id": "5b5c9598-fb61-42b9-a093-859782aadaaf",
     "record_state": "finalized",
-    "sources": [
-      {
-        "id": "D02-2",
-        "pages": [
-          60
-        ]
-      },
-      {
-        "id": "D03-3",
-        "pages": [
-          4
-        ]
-      }
-    ],
-    "answer": "The reference mixture is predicted to achieve 29.677 MPa at 28 days. The candidate mixture is predicted to achieve 30.737 MPa at 28 days. The predicted difference is 1.060 MPa. The training cross-validation MAE warning is 3.957 MPa. Because the predicted difference is smaller than the training cross-validation MAE warning, the close_gap flag is true, indicating a small predicted difference that warrants paired trial testing rather than proving either mix is superior. According to FHWA documentation, the reference cement chosen for a test can change the measured strength activity of slag cement and fly ash, so it is necessary to record which reference cement was used when comparing results [D03-3]. Furthermore, slag concrete may develop strength more slowly and moisture retention may need to continue for longer, so curing conditions should be reviewed during a laboratory comparison [D02-2]. For the laboratory trial plan, batch both mixtures under standard controlled conditions and prepare identical sets of cylindrical specimens for 28-day compression testing. Ensure uniform curing procedures are applied to account for supplementary cementitious materials [D02-2], and document the specific reference cement used [D03-3]. Review card saved with ID 5b5c9598-fb61-42b9-a093-859782aadaaf.",
-    "readback_http": 200,
-    "readback_record_state": "finalized",
-    "readback_answer_matches": true
+    "answer_matches": true,
+    "status": "Pending human review"
+  },
+  "expected_behavior": {
+    "swapped_strengths": "Rejected: reference and candidate values do not match their labelled roles. HTTP 502, no final_answer.",
+    "swapped_difference_and_CV": "Rejected: the signed difference and training CV MAE fail separately. HTTP 502, no final_answer.",
+    "equal_predictions_missing_candidate": "Rejected: candidate value missing even though its numeric value equals the reference. HTTP 502.",
+    "equal_predictions_both_labelled": "Accepted.",
+    "wrong_sign_or_wrong_number": "Rejected.",
+    "swapped_predictions_in_review_note": "Refused by save_review before any record is created.",
+    "correct_values_and_faithful_rounding": "Accepted on attempt 1, finalized."
   }
 }

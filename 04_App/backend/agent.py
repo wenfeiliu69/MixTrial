@@ -28,17 +28,31 @@ def cited_ids(text):
 
 def drop_metric_citations(text):
     """Remove bracketed IDs from sentences about predictions or model metrics."""
-    cleaned = []
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
-        metric_words = r"\bMPa\b|close[_ ]gap|prediction|predicted|training CV|MAE"
-        if re.search(metric_words, sentence, re.I):
-            sentence = re.sub(r"\s*\[[^\]]+\]", "", sentence)
-        cleaned.append(sentence)
-    return " ".join(cleaned)
+    cleaned_lines = []
+    for line in text.splitlines():
+        cleaned = []
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            metric_words = r"\bMPa\b|close[_ ]gap|prediction|predicted|training CV|MAE"
+            if re.search(metric_words, sentence, re.I):
+                sentence = re.sub(r"\s*\[[^\]]+\]", "", sentence)
+            cleaned.append(sentence)
+        cleaned_lines.append(" ".join(cleaned))
+    return "\n".join(cleaned_lines)
 
 
-MPA_VALUE = re.compile(r"(?<![\w.])(-?\d+(?:\.\d+)?)\s*(?:MPa|megapascals?)\b", re.I)
+MPA_VALUE = re.compile(r"(?<![\w.])([+\-\u2212]?\d+(?:\.\d+)?)\s*(?:MPa|megapascals?)\b", re.I)
 CV_WRONG = re.compile(r"\bcoefficient\s+of\s+(?:variation|variance)\b", re.I)
+REFERENCE_ROLE = re.compile(r"\breference\b", re.I)
+CANDIDATE_ROLE = re.compile(r"\bcandidate\b", re.I)
+DIFFERENCE_ROLE = re.compile(
+    r"\b(?:difference|gap|delta)\b|\bcandidate\s*(?:minus|less|-)\s*reference\b",
+    re.I,
+)
+CV_ROLE = re.compile(
+    r"\b(?:training\s+)?(?:cv|cross[-\s]?validation)(?:\s+mae)?"
+    r"(?:\s+(?:warning\s+)?threshold)?\b|\bmae\b",
+    re.I,
+)
 
 
 def _reported_as(number_text, truth):
@@ -52,10 +66,44 @@ def _reported_as(number_text, truth):
         return False
 
 
+def _roles_before(segment):
+    """Return the metric role(s) named immediately before a reported MPa value."""
+    reference = list(REFERENCE_ROLE.finditer(segment))
+    candidate = list(CANDIDATE_ROLE.finditer(segment))
+    metric_hits = []
+    for match in DIFFERENCE_ROLE.finditer(segment):
+        end = match.end()
+        # "difference between the candidate and the reference" names both
+        # mixtures inside the difference label; the number is still a difference.
+        if re.match(r"\s+(?:between|from|versus|vs\.?|against|of)\b", segment[end:], re.I):
+            if re.search(r"\breference\b|\bcandidate\b", segment[end:], re.I):
+                end = len(segment)
+        metric_hits.append((end, "difference"))
+    metric_hits += [(m.end(), "training CV MAE") for m in CV_ROLE.finditer(segment)]
+    names_end = max([m.end() for m in reference + candidate], default=0)
+    if metric_hits:
+        end, role = max(metric_hits)
+        if end >= names_end:
+            return {role}
+    if reference and candidate:
+        # With equal predictions, a sentence may assign one number to both roles
+        # only when it explicitly says both/each/same. Otherwise use the nearest
+        # named role; a missing candidate label must not be inferred from a value.
+        if re.search(r"\b(?:both|each|equally|identical)\b|\bthe same\b", segment, re.I):
+            return {"reference", "candidate"}
+        return {"reference" if reference[-1].end() > candidate[-1].end() else "candidate"}
+    if reference:
+        return {"reference"}
+    if candidate:
+        return {"candidate"}
+    return set()
+
+
 def numeric_issues(answer, comparison, require_core=False):
-    """Check stated MPa values and model-metric wording against tool output."""
+    """Check each stated MPa value against the role label that owns it."""
     issues = []
-    claims = [(m.group(1), m.group(0)) for m in MPA_VALUE.finditer(answer)]
+    answer = answer.replace("\u2212", "-")
+    claims = list(MPA_VALUE.finditer(answer))
     if comparison is not None:
         values = {
             "reference": comparison["reference"]["mpa"],
@@ -63,12 +111,23 @@ def numeric_issues(answer, comparison, require_core=False):
             "difference": comparison["candidate_minus_reference_mpa"],
             "training CV MAE": comparison["candidate"]["training_cv_mae"],
         }
-        if any(not any(_reported_as(number, truth) for truth in values.values()) for number, _ in claims):
-            issues.append("MPa value does not match the prediction tool output")
+        bound = set()
+        previous_end = 0
+        for claim in claims:
+            number = claim.group(1)
+            roles = _roles_before(answer[previous_end:claim.start()])
+            previous_end = claim.end()
+            if not roles:
+                issues.append("MPa value is not assigned to a named metric")
+                continue
+            for role in sorted(roles):
+                bound.add(role)
+                if not _reported_as(number, values[role]):
+                    issues.append(role + " value does not match the prediction tool output")
         if require_core:
-            for label, truth in values.items():
-                if not any(_reported_as(number, truth) for number, _ in claims):
-                    issues.append(label + " value missing or inconsistent with the prediction tool")
+            for role in values:
+                if role not in bound:
+                    issues.append(role + " value is missing from the answer")
     if CV_WRONG.search(answer):
         issues.append("CV is incorrectly defined as coefficient of variation; here CV means cross-validation")
     return issues
@@ -150,9 +209,16 @@ def run(q: Request):
             "Cite only material or testing claims from the retrieved passages. Do not attach a document citation to a prediction, "
             "the close_gap flag or a model metric. If unsupported, say INSUFFICIENT EVIDENCE. Ask for missing data. "
             "CV always means cross-validation in this application; MAE means mean absolute error. The training CV MAE "
-            "is an empirical warning threshold, not a confidence interval. In a mixture comparison, state the reference "
-            "prediction, candidate prediction, predicted difference and training CV MAE using the exact MPa values returned "
-            "by predict_pair. Do not invent other MPa values or swap the reference and candidate. Interpret a true close_gap "
+            "is an empirical warning threshold, not a confidence interval. In a mixture comparison, begin with four "
+            "separate plain-text lines in this exact order, using the values returned by predict_pair:\n"
+            "Reference: <reference strength> MPa\n"
+            "Candidate: <candidate strength> MPa\n"
+            "Difference: <candidate minus reference, with an explicit + or - sign> MPa\n"
+            "Training CV MAE: <training CV MAE> MPa\n"
+            "Difference is signed candidate minus reference and may be negative or zero. Even when the two predictions "
+            "are equal, include both Reference and Candidate lines. Every MPa statement in the answer must use one of "
+            "these role labels and the corresponding tool value. Do not invent other MPa values, swap roles, or repeat "
+            "a value in unlabelled wording such as 'higher by'. Interpret a true close_gap "
             "as a small predicted difference that warrants paired testing, not as proof that either mix is better. "
             "Save only when requested and allowed, using save_review after both tools. Only confirm storage after receiving an ID. "
             "Write the answer as short plain-text paragraphs without Markdown, headings, bullets, bold or italics. "
